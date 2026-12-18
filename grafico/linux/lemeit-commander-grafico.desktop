@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=lemeit commander gráfico
+GenericName=Gestor de archivos
+Comment=Gestor de archivos de doble panel con la identidad de lemeit
+Exec=lemeit-dc %F
+Icon=doublecmd
+Terminal=false
+Categories=Utility;FileManager;GTK;
+Keywords=archivos;commander;doble panel;total;double;
+MimeType=inode/directory;
+Actions=claro;oscuro;
+
+[Desktop Action claro]
+Name=Abrir en tema claro
+Exec=lemeit-dc --tema claro
+
+[Desktop Action oscuro]
+Name=Abrir en tema oscuro
+Exec=lemeit-dc --tema oscuro

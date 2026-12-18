@@ -1,0 +1,90 @@
+# lemeit claro - tema GTK2 para lemeit commander grafico (Double Commander GTK).
+# Colores de https://design.lemeit.ar/lemeit-theme.css
+gtk-color-scheme = "bg_color:#F0EBE2\nfg_color:#2A211A\nbase_color:#FAF7F2\ntext_color:#2A211A\nselected_bg_color:#9B3D00\nselected_fg_color:#FAF7F2\ntooltip_bg_color:#FFFFFF\ntooltip_fg_color:#2A211A"
+gtk-font-name = "JetBrains Mono 10"
+gtk-toolbar-style = GTK_TOOLBAR_ICONS
+gtk-menu-images = 1
+gtk-button-images = 1
+
+style "lemeit-default" {
+  xthickness = 1
+  ythickness = 1
+  bg[NORMAL]        = "#F0EBE2"
+  bg[PRELIGHT]      = "#F0DDCC"
+  bg[SELECTED]      = "#9B3D00"
+  bg[ACTIVE]        = "#FFFFFF"
+  bg[INSENSITIVE]   = "#F0EBE2"
+  fg[NORMAL]        = "#2A211A"
+  fg[PRELIGHT]      = "#2A211A"
+  fg[SELECTED]      = "#FAF7F2"
+  fg[ACTIVE]        = "#2A211A"
+  fg[INSENSITIVE]   = "#6B5C4E"
+  base[NORMAL]      = "#FAF7F2"
+  base[PRELIGHT]    = "#F0DDCC"
+  base[SELECTED]    = "#9B3D00"
+  base[ACTIVE]      = "#F0DDCC"
+  base[INSENSITIVE] = "#F0EBE2"
+  text[NORMAL]      = "#2A211A"
+  text[PRELIGHT]    = "#2A211A"
+  text[SELECTED]    = "#FAF7F2"
+  text[ACTIVE]      = "#2A211A"
+  text[INSENSITIVE] = "#6B5C4E"
+  GtkWidget::focus-line-width = 1
+  GtkWidget::link-color = "#9B3D00"
+  GtkScrollbar::slider-width = 12
+  GtkScrollbar::has-backward-stepper = 0
+  GtkScrollbar::has-forward-stepper = 0
+  GtkRange::trough-border = 0
+  GtkMenuBar::shadow-type = GTK_SHADOW_NONE
+  GtkToolbar::shadow-type = GTK_SHADOW_NONE
+}
+
+style "lemeit-barra" {
+  bg[NORMAL]   = "#FFFFFF"
+  bg[PRELIGHT] = "#9B3D00"
+  fg[PRELIGHT] = "#FAF7F2"
+  text[PRELIGHT] = "#FAF7F2"
+}
+
+style "lemeit-menu" {
+  bg[NORMAL]   = "#FFFFFF"
+  bg[PRELIGHT] = "#9B3D00"
+  fg[PRELIGHT] = "#FAF7F2"
+  text[PRELIGHT] = "#FAF7F2"
+}
+
+style "lemeit-boton" {
+  bg[NORMAL]   = "#FFFFFF"
+  bg[PRELIGHT] = "#F0DDCC"
+  bg[ACTIVE]   = "#9B3D00"
+  fg[ACTIVE]   = "#FAF7F2"
+}
+
+style "lemeit-entrada" {
+  base[NORMAL] = "#FFFFFF"
+  text[NORMAL] = "#2A211A"
+}
+
+style "lemeit-scroll" {
+  bg[NORMAL]   = "#E0D9CC"
+  bg[PRELIGHT] = "#9B3D00"
+  bg[ACTIVE]   = "#FFFFFF"
+}
+
+style "lemeit-cabecera" {
+  bg[NORMAL]   = "#FFFFFF"
+  bg[PRELIGHT] = "#F0DDCC"
+  fg[NORMAL]   = "#9B3D00"
+}
+
+class "GtkWidget" style "lemeit-default"
+class "GtkMenuBar" style "lemeit-barra"
+widget_class "*<GtkMenuBar>.<GtkMenuItem>*" style "lemeit-barra"
+class "GtkMenu" style "lemeit-menu"
+widget_class "*<GtkMenu>*" style "lemeit-menu"
+class "GtkButton" style "lemeit-boton"
+widget_class "*<GtkButton>*" style "lemeit-boton"
+class "GtkEntry" style "lemeit-entrada"
+class "GtkScrollbar" style "lemeit-scroll"
+class "GtkRange" style "lemeit-scroll"
+widget_class "*<GtkTreeView>.<GtkButton>*" style "lemeit-cabecera"

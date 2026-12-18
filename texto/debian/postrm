@@ -1,0 +1,14 @@
+#!/bin/sh
+# lemeit commander: devuelve la ayuda original de mc.
+set -e
+AYUDA=/usr/share/mc/help
+case "$1" in
+    remove|purge|abort-install|abort-upgrade|disappear)
+        for archivo in mc.hlp.es mc.hlp; do
+            rm -f "$AYUDA/$archivo"
+            dpkg-divert --package lemeit-commander --rename --quiet \
+                --divert "$AYUDA/$archivo.mc-original" --remove "$AYUDA/$archivo"
+        done
+        ;;
+esac
+exit 0

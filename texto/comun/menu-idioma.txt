@@ -1,0 +1,8 @@
+# >>> lemeit-commander: idioma (no borrar esta linea)
+e       Idioma: Español
+        sh "$LEMEIT_IDIOMA_SH" es %d %D
+
+i       Language: English
+        sh "$LEMEIT_IDIOMA_SH" en %d %D
+# <<< lemeit-commander
+

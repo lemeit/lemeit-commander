@@ -1,0 +1,40 @@
+#!/bin/sh
+# lemeit commander grafico: Double Commander con la identidad de lemeit.
+# Uso: lemeit-dc [--tema oscuro|claro] [--reinstalar] [carpeta_izq [carpeta_der]]
+#   --tema        cambia el tema y lo recuerda para las proximas veces
+#   --reinstalar  vuelve a la configuracion lemeit original (guarda copia .bak)
+# Tambien se puede forzar con la variable LEMEIT_TEMA=claro|oscuro.
+set -eu
+SHARE="${LEMEIT_DC_SHARE:-/usr/share/lemeit-commander-grafico}"
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/lemeit-commander-grafico"
+mkdir -p "$CONF"
+
+TEMA=""
+REINSTALAR=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --tema) TEMA="${2:-}"; shift 2 ;;
+        --tema=*) TEMA="${1#--tema=}"; shift ;;
+        --reinstalar) REINSTALAR=1; shift ;;
+        *) break ;;
+    esac
+done
+if [ -n "$TEMA" ]; then
+    case "$TEMA" in oscuro|claro) echo "$TEMA" > "$CONF/tema" ;;
+        *) echo "Tema desconocido: $TEMA (usa oscuro o claro)" >&2; exit 2 ;;
+    esac
+fi
+TEMA="${LEMEIT_TEMA:-$(cat "$CONF/tema" 2>/dev/null || echo oscuro)}"
+[ "$TEMA" = claro ] || TEMA=oscuro
+
+if [ ! -f "$CONF/doublecmd.xml" ] || [ "$REINSTALAR" = 1 ]; then
+    for f in doublecmd.xml colors.json doublecmd.cfg; do
+        [ -f "$CONF/$f" ] && cp "$CONF/$f" "$CONF/$f.bak"
+        cp "$SHARE/config/$f" "$CONF/$f"
+    done
+fi
+
+# Las ventanas (menus, dialogos, barras) toman los colores del tema GTK lemeit;
+# Double Commander elige solo los colores claros u oscuros de los paneles.
+export GTK2_RC_FILES="$SHARE/gtkrc-lemeit-$TEMA"
+exec doublecmd --config-dir="$CONF" "$@"

@@ -1,0 +1,23 @@
+#!/bin/sh
+# lemeit commander: ayuda (F1) con la marca lemeit.
+# Desvia la ayuda original de mc (queda como *.mc-original) y genera la de lemeit.
+# El trigger sobre /usr/share/mc/help la regenera cuando se actualiza mc.
+set -e
+AYUDA=/usr/share/mc/help
+generar() {
+    for par in "es mc.hlp.es" "en mc.hlp"; do
+        set -- $par
+        idioma=$1; archivo=$2
+        dpkg-divert --package lemeit-commander --rename --quiet \
+            --divert "$AYUDA/$archivo.mc-original" --add "$AYUDA/$archivo"
+        if [ -f "$AYUDA/$archivo.mc-original" ]; then
+            perl /usr/share/lemeit-commander/marca-ayuda.pl "$idioma" \
+                "$AYUDA/$archivo.mc-original" "$AYUDA/$archivo" \
+                || cp "$AYUDA/$archivo.mc-original" "$AYUDA/$archivo"
+        fi
+    done
+}
+case "$1" in
+    configure|triggered) generar ;;
+esac
+exit 0

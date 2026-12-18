@@ -1,0 +1,93 @@
+#!/bin/sh
+# lemeit commander: lanza Midnight Commander con la identidad visual de lemeit.
+# Tema: LEMEIT_TEMA=oscuro (por defecto) o LEMEIT_TEMA=claro.
+# Idioma: se elige desde el menu de usuario (F2) y se guarda en ~/.config/lemeit/idioma.
+COMPARTIDO=/usr/share/lemeit-commander
+LEMEIT_CONF="${XDG_CONFIG_HOME:-$HOME/.config}/lemeit"
+LEMEIT_IDIOMA_SH="$COMPARTIDO/idioma.sh"
+export LEMEIT_CONF LEMEIT_IDIOMA_SH
+
+case "${LEMEIT_TEMA:-oscuro}" in
+    claro|light) skin=lemeit-light16M ;;
+    *)           skin=lemeit-dark16M ;;
+esac
+if [ "$TERM" = "linux" ]; then
+    # La consola de texto de Linux no tiene color de 24 bits: skin clasica.
+    skin=default
+elif [ -z "$COLORTERM" ]; then
+    # tmux, ssh o sudo suelen perder COLORTERM; casi toda terminal actual lo soporta.
+    COLORTERM=truecolor
+    export COLORTERM
+fi
+MC_SKIN="${MC_SKIN:-$skin}"
+export MC_SKIN
+
+# Agrega las opciones de idioma al menu de usuario (F2), sin pisar lo que ya tenga.
+menu="${XDG_CONFIG_HOME:-$HOME/.config}/mc/menu"
+if ! grep -qs '>>> lemeit-commander' "$menu"; then
+    mkdir -p "$(dirname "$menu")"
+    if [ -f "$menu" ]; then
+        cat "$COMPARTIDO/menu-idioma.txt" >> "$menu"
+    else
+        { cat "$COMPARTIDO/menu-idioma.txt"; cat /etc/mc/mc.menu 2>/dev/null; } > "$menu"
+    fi
+fi
+
+# Titulo de ventana propio: MC pondria "mc [usuario@equipo]:carpeta".
+ini="${XDG_CONFIG_HOME:-$HOME/.config}/mc/ini"
+if ! grep -qs '^xterm_title=' "$ini"; then
+    mkdir -p "$(dirname "$ini")"
+    if grep -qs '^\[Layout\]' "$ini"; then
+        sed -i '/^\[Layout\]/a xterm_title=false' "$ini"
+    else
+        printf '\n[Layout]\nxterm_title=false\n' >> "$ini"
+    fi
+fi
+[ "$TERM" != "linux" ] && printf '\033]0;lemeit commander\007'
+
+aplicar_idioma() {
+    idioma=$(head -n1 "$LEMEIT_CONF/idioma" 2>/dev/null)
+    case "$idioma" in
+        en)
+            # Sin traduccion = ingles. LANGUAGE manda si el locale no es C.
+            LANGUAGE=en; export LANGUAGE
+            unset LC_MESSAGES
+            ;;
+        *)
+            LANGUAGE=es; export LANGUAGE
+            actual=$(locale 2>/dev/null | sed -n 's/^LC_MESSAGES="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p')
+            case "$actual" in
+                es_*) ;;
+                *)
+                    # Con locale C/C.UTF-8 gettext ignora LANGUAGE: buscamos un locale espanol.
+                    es=$(locale -a 2>/dev/null | grep -i '^es_AR\.utf-\{0,1\}8$' | head -n1)
+                    [ -n "$es" ] || es=$(locale -a 2>/dev/null | grep -i '^es_.*\.utf-\{0,1\}8$' | head -n1)
+                    if [ -n "$es" ]; then
+                        LC_MESSAGES=$es; export LC_MESSAGES
+                        [ -n "$LC_ALL" ] && { LC_ALL=$es; export LC_ALL; }
+                    else
+                        echo "lemeit commander: no hay un locale español instalado; se usa inglés." >&2
+                        echo "  Para activarlo: sudo dpkg-reconfigure locales  (elegí es_AR.UTF-8)" >&2
+                        sleep 2
+                    fi
+                    ;;
+            esac
+            ;;
+    esac
+}
+
+while :; do
+    rm -f "$LEMEIT_CONF/reiniciar"
+    aplicar_idioma
+    mc "$@"
+    estado=$?
+    if [ -f "$LEMEIT_CONF/reiniciar" ]; then
+        # Cambio de idioma: reabrir en la misma carpeta.
+        carpeta=$(sed -n 1p "$LEMEIT_CONF/reiniciar")
+        otra=$(sed -n 2p "$LEMEIT_CONF/reiniciar")
+        stty sane 2>/dev/null
+        if [ -n "$otra" ]; then set -- "$carpeta" "$otra"; else set -- "$carpeta"; fi
+        continue
+    fi
+    exit $estado
+done
