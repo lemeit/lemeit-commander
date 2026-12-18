@@ -55,9 +55,10 @@ y ejecutalo con doble clic:
 | Texto | `lemeit-commander-0.3.0-windows.exe` (usa mcwin32, el port nativo de Midnight Commander) |
 | Gráfico | `lemeit-commander-grafico-0.1.0-windows.exe` (usa Double Commander portable, 64 bits) |
 
-Se instala solo para tu usuario, sin permisos de administrador, y crea los
-accesos en el menú Inicio. Necesita internet: descarga el programa base oficial
-y verifica su SHA-256.
+Se instala solo para tu usuario, sin permisos de administrador y sin internet:
+el instalador ya trae el programa base oficial, sin modificar, y la fuente
+JetBrains Mono. Crea los accesos en el menú Inicio y se desinstala desde
+Configuración > Aplicaciones.
 
 Los instaladores todavía no están firmados, así que Windows puede mostrar
 "Windows protegió tu PC". Tocá **Más información** y después **Ejecutar de todas formas**.
@@ -69,8 +70,9 @@ powershell -ExecutionPolicy Bypass -File texto\windows\install.ps1
 powershell -ExecutionPolicy Bypass -File grafico\windows\install.ps1
 ```
 
-Los instaladores `.exe` se arman con `instalador-windows/armar.sh` (necesita
-`makensis`, paquete `nsis` de Debian). Los detalles de cada versión (temas,
+Los instaladores `.exe` se arman en Debian con `instalador-windows/armar.sh`
+(necesita el paquete `nsis`). Las fuentes de los programas incluidos están en
+[`instalador-windows/FUENTES.txt`](instalador-windows/FUENTES.txt). Los detalles de cada versión (temas,
 idioma, opciones) están en [`texto/README.md`](texto/README.md) y
 [`grafico/README.md`](grafico/README.md).
 

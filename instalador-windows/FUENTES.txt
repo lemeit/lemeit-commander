@@ -1,0 +1,13 @@
+lemeit commander - código fuente y licencias
+
+Este instalador incluye programas de terceros sin modificar:
+
+- GNU Midnight Commander para Windows (mcwin32 4.8.33 build 236), GPL-3.0
+  Código fuente: https://github.com/adamyg/mcwin32/releases/tag/4.8.33.236
+- Double Commander 1.2.12, GPL-2.0 o posterior
+  Código fuente: https://github.com/doublecmd/doublecmd/releases/tag/v1.2.12
+- JetBrains Mono 2.304, SIL Open Font License 1.1
+  https://github.com/JetBrains/JetBrainsMono
+
+Configuración, skins, colores e instalador de lemeit commander:
+https://github.com/lemeit/lemeit-commander
