@@ -44,6 +44,12 @@ O armándolo desde esta carpeta:
 
 ## Windows
 
+Lo más fácil: bajá `lemeit-commander-0.3.0-windows.exe` de
+[Releases](https://github.com/lemeit/lemeit-commander/releases) y ejecutalo con doble clic.
+Si Windows avisa que protegió tu PC, tocá **Más información** y **Ejecutar de todas formas**.
+
+O a mano, en PowerShell desde esta carpeta:
+
     powershell -ExecutionPolicy Bypass -File windows\install.ps1
     # o con tema claro:
     powershell -ExecutionPolicy Bypass -File windows\install.ps1 -Tema claro

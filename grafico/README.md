@@ -53,7 +53,11 @@ Double Commander que ya tengas.
 
 ## Windows 10/11 (64 bits)
 
-En PowerShell, desde esta carpeta:
+Lo más fácil: bajá `lemeit-commander-grafico-0.1.0-windows.exe` de
+[Releases](https://github.com/lemeit/lemeit-commander/releases) y ejecutalo con doble clic.
+Si Windows avisa que protegió tu PC, tocá **Más información** y **Ejecutar de todas formas**.
+
+O a mano, en PowerShell desde esta carpeta:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File windows\install.ps1
