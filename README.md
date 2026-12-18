@@ -1,5 +1,11 @@
 # lemeit commander
 
+[![descargas: Releases](https://img.shields.io/badge/descargas-Releases-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases)
+[![texto: 0.3.0](https://img.shields.io/badge/texto-0.3.0-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.3.0)
+[![gráfico: 0.1.0](https://img.shields.io/badge/gr%C3%A1fico-0.1.0-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.1.0)
+[![diseño: design.lemeit.ar](https://img.shields.io/badge/dise%C3%B1o-design.lemeit.ar-009688?style=flat-square&labelColor=555555)](https://design.lemeit.ar)
+[![licencia: GPL](https://img.shields.io/badge/licencia-GPL-009688?style=flat-square&labelColor=555555)](#créditos-y-licencias)
+
 Gestores de archivos de doble panel para **Windows** y **Debian**, con la
 identidad de [design.lemeit.ar](https://design.lemeit.ar): paleta clara y
 oscura, tipografía JetBrains Mono e interfaz en español.

@@ -1,5 +1,9 @@
 # lemeit commander
 
+[![versión: 0.3.0](https://img.shields.io/badge/versi%C3%B3n-0.3.0-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.3.0)
+[![motor: Midnight Commander](https://img.shields.io/badge/motor-Midnight%20Commander-009688?style=flat-square&labelColor=555555)](https://github.com/MidnightCommander/mc)
+[![licencia: GPL-3.0-or-later](https://img.shields.io/badge/licencia-GPL--3.0--or--later-009688?style=flat-square&labelColor=555555)](LICENSE)
+
 Gestor de archivos de doble panel para **Windows** y **Debian**, basado en
 [GNU Midnight Commander](https://github.com/MidnightCommander/mc) (GPL-3) y
 vestido con la identidad de [design.lemeit.ar](https://design.lemeit.ar).

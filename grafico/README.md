@@ -1,5 +1,9 @@
 # lemeit commander gráfico
 
+[![versión: 0.1.0](https://img.shields.io/badge/versi%C3%B3n-0.1.0-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.1.0)
+[![motor: Double Commander](https://img.shields.io/badge/motor-Double%20Commander-009688?style=flat-square&labelColor=555555)](https://doublecmd.sourceforge.io/)
+[![licencia: GPL-2.0-or-later](https://img.shields.io/badge/licencia-GPL--2.0--or--later-009688?style=flat-square&labelColor=555555)](LICENSE)
+
 Gestor de archivos gráfico de doble panel, al estilo de los "commander" clásicos,
 para **Windows** y **Debian**, con la identidad de [design.lemeit.ar](https://design.lemeit.ar):
 paleta clara y oscura, tipografía JetBrains Mono e interfaz en español.
