@@ -44,6 +44,7 @@ Function Abrir
 FunctionEnd
 
 Section "Instalar"
+  !insertmacro CerrarSiEstaAbierto "mc.exe"
   DetailPrint "Copiando Midnight Commander para Windows y la identidad lemeit..."
   SetOutPath "$INSTDIR"
   File /r "${B}\texto\app\*.*"
@@ -117,6 +118,7 @@ Section "Instalar"
 SectionEnd
 
 Section "Uninstall"
+  !insertmacro CerrarSiEstaAbierto "mc.exe"
   Delete "$SMPROGRAMS\lemeit commander.lnk"
   Delete "$LOCALAPPDATA\Microsoft\WindowsApps\lmc.cmd"
   RMDir /r "$LOCALAPPDATA\Microsoft\Windows Terminal\Fragments\lemeit-commander"

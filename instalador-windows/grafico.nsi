@@ -24,6 +24,7 @@ Function Abrir
 FunctionEnd
 
 Section "Instalar"
+  !insertmacro CerrarSiEstaAbierto "doublecmd.exe"
   DetailPrint "Copiando Double Commander y la configuración lemeit..."
   SetOutPath "$INSTDIR"
   File /r "${B}\grafico\doublecmd"
@@ -83,6 +84,7 @@ Section "Instalar"
 SectionEnd
 
 Section "Uninstall"
+  !insertmacro CerrarSiEstaAbierto "doublecmd.exe"
   Delete "$SMPROGRAMS\lemeit commander grafico.lnk"
   Delete "$DESKTOP\lemeit commander grafico.lnk"
   RMDir /r "$INSTDIR"

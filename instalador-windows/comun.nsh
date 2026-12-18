@@ -71,3 +71,25 @@ VIAddVersionKey "CompanyName" "lemeit"
   WriteRegDWORD HKCU "${CLAVE_DESINST}" "NoModify" 1
   WriteRegDWORD HKCU "${CLAVE_DESINST}" "NoRepair" 1
 !macroend
+
+; Si el programa está abierto, Windows no deja reemplazar sus archivos.
+; Pregunta y lo cierra antes de copiar o borrar (EXE = nombre del proceso).
+!macro CerrarSiEstaAbierto EXE
+  ${Do}
+    nsExec::ExecToStack '"$SYSDIR\cmd.exe" /c tasklist /fi "imagename eq ${EXE}" /nh | "$SYSDIR\find.exe" /i "${EXE}"'
+    Pop $0
+    Pop $1
+    ${If} $0 != 0
+      ${Break}
+    ${EndIf}
+    MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "${NOMBRE} está abierto y hay que cerrarlo para seguir.$\r$\n$\r$\nAceptar: lo cierro yo ahora (guardá antes lo que estés editando).$\r$\nCancelar: salir sin cambiar nada." IDOK +2
+      Quit
+    DetailPrint "Cerrando ${NOMBRE}..."
+    nsExec::Exec '"$SYSDIR\taskkill.exe" /im ${EXE}'
+    Pop $0
+    Sleep 2000
+    nsExec::Exec '"$SYSDIR\taskkill.exe" /im ${EXE} /f'
+    Pop $0
+    Sleep 1000
+  ${Loop}
+!macroend
