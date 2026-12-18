@@ -1,6 +1,6 @@
 # lemeit commander
 
-[![versión: 0.4.0](https://img.shields.io/badge/versi%C3%B3n-0.4.0-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.4.0)
+[![versión: 0.4.1](https://img.shields.io/badge/versi%C3%B3n-0.4.1-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.4.1)
 [![motor: Midnight Commander](https://img.shields.io/badge/motor-Midnight%20Commander-009688?style=flat-square&labelColor=555555)](https://github.com/MidnightCommander/mc)
 [![licencia: GPL-3.0-or-later](https://img.shields.io/badge/licencia-GPL--3.0--or--later-009688?style=flat-square&labelColor=555555)](LICENSE)
 
@@ -42,18 +42,18 @@ llegan solas.
 
 Con el `.deb` de [Releases](https://github.com/lemeit/lemeit-commander/releases):
 
-    sudo apt install ./lemeit-commander_0.4.0_all.deb
+    sudo apt install ./lemeit-commander_0.4.1_all.deb
     lmc
 
 O armándolo desde esta carpeta:
 
     sudo apt install mc dpkg-dev
-    sh debian/build-deb.sh            # genera dist/lemeit-commander_0.4.0_all.deb
-    sudo apt install ./dist/lemeit-commander_0.4.0_all.deb
+    sh debian/build-deb.sh            # genera dist/lemeit-commander_0.4.1_all.deb
+    sudo apt install ./dist/lemeit-commander_0.4.1_all.deb
 
 ## Windows
 
-Lo más fácil: bajá `lemeit-commander-0.4.0-windows.exe` de
+Lo más fácil: bajá `lemeit-commander-0.4.1-windows.exe` de
 [Releases](https://github.com/lemeit/lemeit-commander/releases) y ejecutalo con doble clic.
 Si Windows avisa que protegió tu PC, tocá **Más información** y **Ejecutar de todas formas**.
 

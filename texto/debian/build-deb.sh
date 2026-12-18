@@ -3,7 +3,7 @@
 # Uso: sh debian/build-deb.sh   (desde la raiz del proyecto; requiere dpkg-deb)
 set -eu
 MAINTAINER="${MAINTAINER:-lemeit <root@localhost>}"
-VERSION="${VERSION:-0.4.0}"
+VERSION="${VERSION:-0.4.1}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${OUT:-$ROOT/dist}"
 STAGE="$(mktemp -d)"
@@ -23,6 +23,9 @@ install -m 0755 "$ROOT/debian/postinst" "$ROOT/debian/postrm" "$STAGE/DEBIAN/"
 install -m 0644 "$ROOT/debian/triggers" "$STAGE/DEBIAN/triggers"
 install -m 0644 "$ROOT/comun/menu-idioma.txt" "$ROOT/comun/menu-tema.txt" "$STAGE/usr/share/lemeit-commander/"
 install -m 0644 "$ROOT"/skins/lemeit-*.ini "$STAGE/usr/share/mc/skins/"
+install -D -m 0644 "$ROOT/../logo/lemeit-commander.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/lemeit-commander.svg"
+install -D -m 0644 "$ROOT/../logo/lemeit-commander-48.png" "$STAGE/usr/share/icons/hicolor/48x48/apps/lemeit-commander.png"
+install -D -m 0644 "$ROOT/../logo/lemeit-commander-256.png" "$STAGE/usr/share/icons/hicolor/256x256/apps/lemeit-commander.png"
 install -m 0644 "$ROOT/debian/lemeit-commander.desktop" "$STAGE/usr/share/applications/"
 install -m 0644 "$ROOT/README.md" "$STAGE/usr/share/doc/lemeit-commander/README.md"
 cat > "$STAGE/usr/share/doc/lemeit-commander/copyright" <<COPY

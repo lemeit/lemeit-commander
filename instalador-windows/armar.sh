@@ -5,8 +5,8 @@
 # bajan acá, se verifica su SHA-256 y quedan DENTRO del instalador: el .exe no
 # descarga nada ni ejecuta PowerShell, así el antivirus no lo confunde.
 set -e
-VERSION_TEXTO=0.4.0
-VERSION_GRAFICO=0.2.0
+VERSION_TEXTO=0.4.1
+VERSION_GRAFICO=0.2.1
 cd "$(dirname "$0")"
 AQUI="$(pwd)"
 RAIZ="$(cd .. && pwd)"
@@ -59,8 +59,7 @@ G="$B/grafico"; mkdir -p "$G"
 unzip -q "$B/descargas/dc.zip" -d "$G"          # deja $G/doublecmd
 cp "$AQUI/FUENTES.txt" "$G/doublecmd/"
 cp "$RAIZ"/grafico/config/windows/doublecmd.xml "$RAIZ"/grafico/config/windows/colors.json "$G/"
-cp "$RAIZ/grafico/windows/cambiar-tema.cmd" "$RAIZ/grafico/iconos/acerca.png" "$G/doublecmd/"
-sed "s/__VERSION__/$VERSION_GRAFICO/g" "$RAIZ/grafico/acerca/acerca.html" > "$G/doublecmd/acerca.html"
+cp "$RAIZ/grafico/windows/cambiar-tema.cmd" "$G/doublecmd/"
 cp "$RAIZ"/grafico/iconos/tema-luna.png "$RAIZ"/grafico/iconos/tema-sol.png "$G/"
 
 armar() { # nsi carpeta version salida

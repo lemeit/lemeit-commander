@@ -3,7 +3,7 @@
 # Uso: sh linux/build-deb.sh   (desde la raiz del proyecto; requiere dpkg-deb)
 set -eu
 MAINTAINER="${MAINTAINER:-lemeit <root@localhost>}"
-VERSION="${VERSION:-0.2.0}"
+VERSION="${VERSION:-0.2.1}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${OUT:-$ROOT/dist}"
 PKG=lemeit-commander-grafico
@@ -15,9 +15,10 @@ install -d "$STAGE/DEBIAN" "$STAGE/usr/bin" "$STAGE/usr/share/$PKG/config" \
     "$STAGE/usr/share/applications" "$STAGE/usr/share/doc/$PKG"
 install -m 0755 "$ROOT/linux/lemeit-dc" "$STAGE/usr/bin/lemeit-dc"
 install -m 0755 "$ROOT/linux/cambiar-tema" "$STAGE/usr/share/$PKG/cambiar-tema"
-install -m 0644 "$ROOT"/iconos/tema-*.png "$ROOT/iconos/acerca.png" "$STAGE/usr/share/$PKG/"
-sed "s/__VERSION__/$VERSION/g" "$ROOT/acerca/acerca.html" > "$STAGE/usr/share/$PKG/acerca.html"
-chmod 0644 "$STAGE/usr/share/$PKG/acerca.html"
+install -m 0644 "$ROOT"/iconos/tema-*.png "$STAGE/usr/share/$PKG/"
+install -D -m 0644 "$ROOT/../logo/lemeit-commander.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/lemeit-commander.svg"
+install -D -m 0644 "$ROOT/../logo/lemeit-commander-48.png" "$STAGE/usr/share/icons/hicolor/48x48/apps/lemeit-commander.png"
+install -D -m 0644 "$ROOT/../logo/lemeit-commander-256.png" "$STAGE/usr/share/icons/hicolor/256x256/apps/lemeit-commander.png"
 install -m 0644 "$ROOT"/config/linux/* "$STAGE/usr/share/$PKG/config/"
 install -m 0644 "$ROOT"/linux/gtkrc-lemeit-* "$STAGE/usr/share/$PKG/"
 install -m 0644 "$ROOT/linux/$PKG.desktop" "$STAGE/usr/share/applications/"
@@ -38,7 +39,7 @@ Version: $VERSION
 Section: utils
 Priority: optional
 Architecture: all
-Depends: doublecmd-gtk (>= 1.1.0), fonts-jetbrains-mono, xdg-utils
+Depends: doublecmd-gtk (>= 1.1.0), fonts-jetbrains-mono
 Maintainer: $MAINTAINER
 Homepage: https://design.lemeit.ar
 Description: Gestor de archivos grafico de doble panel con la identidad de lemeit

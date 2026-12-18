@@ -81,7 +81,7 @@ if (-not (Test-Path (Join-Path $Ajustes 'doublecmd.inf'))) {
 }
 $xml = Join-Path $Ajustes 'doublecmd.xml'
 # Version de la configuracion lemeit: si cambio, se reemplaza (con copia .bak).
-$VersionConfig = '3'
+$VersionConfig = '4'
 $marca = Join-Path $Ajustes 'lemeit-version-config'
 $vieja = (Test-Path $marca) -and ((Get-Content $marca -Raw).Trim() -eq $VersionConfig)
 if ((Test-Path $xml) -and $vieja -and -not $Reinstalar) {
@@ -95,11 +95,9 @@ if ((Test-Path $xml) -and $vieja -and -not $Reinstalar) {
 }
 Set-Content -Encoding ASCII -Path $marca -Value $VersionConfig
 
-# Boton luna/sol (cambiar-tema.cmd) y boton (i) con la pagina Acerca de.
+# Boton luna/sol (cambiar-tema.cmd) y logo de lemeit commander.
 Copy-Item -Force (Join-Path $PSScriptRoot 'cambiar-tema.cmd') $Dc
-Copy-Item -Force (Join-Path $Raiz 'iconos\acerca.png') $Dc
-$html = [IO.File]::ReadAllText((Join-Path $Raiz 'acerca\acerca.html')).Replace('__VERSION__', '0.2.0')
-[IO.File]::WriteAllText((Join-Path $Dc 'acerca.html'), $html, (New-Object System.Text.UTF8Encoding($false)))
+Copy-Item -Force (Join-Path (Split-Path -Parent $Raiz) 'logo\lemeit-commander.ico') $Destino
 Copy-Item -Force (Join-Path $Raiz 'iconos\tema-*.png') $Ajustes
 $oscuro = switch ($Tema) {
     'oscuro' { $true }
@@ -144,7 +142,7 @@ foreach ($lnk in $lugares) {
     $s = $shell.CreateShortcut($lnk)
     $s.TargetPath = $Exe
     $s.WorkingDirectory = $env:USERPROFILE
-    $s.IconLocation = "$Exe,0"
+    $s.IconLocation = (Join-Path $Destino 'lemeit-commander.ico') + ',0'
     $s.Description = 'Gestor de archivos de doble panel con la identidad de lemeit'
     $s.Save()
 }

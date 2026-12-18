@@ -90,11 +90,13 @@ Section "Instalar"
 
   !insertmacro InstalarFuentes
 
-  ; Acceso en el menú Inicio.
+  ; Logo y acceso en el menú Inicio.
+  SetOutPath "$INSTDIR"
+  File "${RAIZ}\logo\lemeit-commander.ico"
   SetOutPath "$PROFILE"
-  CreateShortcut "$SMPROGRAMS\lemeit commander.lnk" "$INSTDIR\lmc.cmd" "" "$INSTDIR\mc.exe" 0 SW_SHOWNORMAL "" "Gestor de archivos de doble panel (GNU Midnight Commander)"
+  CreateShortcut "$SMPROGRAMS\lemeit commander.lnk" "$INSTDIR\lmc.cmd" "" "$INSTDIR\lemeit-commander.ico" 0 SW_SHOWNORMAL "" "Gestor de archivos de doble panel (GNU Midnight Commander)"
 
-  !insertmacro RegistrarDesinstalador "$INSTDIR\mc.exe"
+  !insertmacro RegistrarDesinstalador "$INSTDIR\lemeit-commander.ico"
 SectionEnd
 
 Section "Uninstall"

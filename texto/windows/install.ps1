@@ -109,7 +109,8 @@ $ws = New-Object -ComObject WScript.Shell
 $lnk = $ws.CreateShortcut($menu)
 $lnk.TargetPath = Join-Path $Destino 'lmc.cmd'
 $lnk.WorkingDirectory = $env:USERPROFILE
-$lnk.IconLocation = (Join-Path $Destino 'mc.exe') + ',0'
+Copy-Item -Force (Join-Path (Split-Path -Parent $Raiz) 'logo\lemeit-commander.ico') $Destino
+$lnk.IconLocation = (Join-Path $Destino 'lemeit-commander.ico') + ',0'
 $lnk.Description = 'Gestor de archivos de doble panel (GNU Midnight Commander)'
 $lnk.Save()
 
@@ -124,7 +125,7 @@ $json = @{
         startingDirectory = '%USERPROFILE%'
         colorScheme = $esquema
         font = @{ face = 'JetBrains Mono'; size = 11 }
-        icon = (Join-Path $Destino 'mc.exe')
+        icon = (Join-Path $Destino 'lemeit-commander.ico')
     })
     schemes = @(
         @{ name = 'lemeit oscuro'; background = '#1A1612'; foreground = '#F2ECE4'

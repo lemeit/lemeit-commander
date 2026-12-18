@@ -22,6 +22,8 @@ VIAddVersionKey "CompanyName" "lemeit"
 !define CLAVE_DESINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\${ID}"
 
 !define MUI_ABORTWARNING
+!define MUI_ICON "${RAIZ}\logo\lemeit-commander.ico"
+!define MUI_UNICON "${RAIZ}\logo\lemeit-commander.ico"
 !define MUI_WELCOMEPAGE_TITLE "Instalar ${NOMBRE} ${VERSION}"
 !define MUI_WELCOMEPAGE_TEXT "Gestor de archivos de doble panel con la identidad de design.lemeit.ar.$\r$\n$\r$\nSe instala solo para tu usuario, no pide permisos de administrador y no necesita internet.$\r$\n$\r$\nApretá Siguiente para continuar."
 !define MUI_FINISHPAGE_TITLE "${NOMBRE} quedó instalado"

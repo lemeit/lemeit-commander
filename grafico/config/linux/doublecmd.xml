@@ -3,6 +3,123 @@
   <Toolbars>
     <MainToolbar>
       <Row>
+        <Command>
+          <ID>{4ABC88AB-0FCB-4208-A471-75EDE0728ADC}</ID>
+          <Icon>cm_refresh</Icon>
+          <Command>cm_Refresh</Command>
+        </Command>
+        <Command>
+          <ID>{19A46402-BD4E-4DAF-8FCF-427EF2DDD825}</ID>
+          <Icon>cm_runterm</Icon>
+          <Command>cm_RunTerm</Command>
+        </Command>
+        <Command>
+          <ID>{3D700C20-CE6D-45D9-AEF1-C670FEB84D19}</ID>
+          <Icon>cm_options</Icon>
+          <Command>cm_Options</Command>
+        </Command>
+        <Separator>
+          <Style>False</Style>
+        </Separator>
+        <Command>
+          <ID>{DCD0D628-CDC3-44E1-A49C-18BCA7ACCC70}</ID>
+          <Icon>cm_briefview</Icon>
+          <Command>cm_BriefView</Command>
+        </Command>
+        <Command>
+          <ID>{B7BA2BD7-E09F-4938-8722-19DFF68EB4F7}</ID>
+          <Icon>cm_columnsview</Icon>
+          <Command>cm_ColumnsView</Command>
+        </Command>
+        <Command>
+          <ID>{6BB38F7D-F003-4B2E-8483-3934A27A63B5}</ID>
+          <Icon>cm_thumbnailsview</Icon>
+          <Command>cm_ThumbnailsView</Command>
+        </Command>
+        <Separator>
+          <Style>False</Style>
+        </Separator>
+        <Command>
+          <ID>{824E8E26-809E-4FAA-AE54-F762978C9840}</ID>
+          <Icon>cm_flatview</Icon>
+          <Command>cm_FlatView</Command>
+        </Command>
+        <Separator>
+          <Style>False</Style>
+        </Separator>
+        <Command>
+          <ID>{3DA084AA-A614-4297-A3A4-02C2731EFA0A}</ID>
+          <Icon>cm_viewhistoryprev</Icon>
+          <Command>cm_ViewHistoryPrev</Command>
+        </Command>
+        <Command>
+          <ID>{BB2519EC-E575-4DF7-B434-6EEE64399FD6}</ID>
+          <Icon>cm_viewhistorynext</Icon>
+          <Command>cm_ViewHistoryNext</Command>
+        </Command>
+        <Separator>
+          <Style>False</Style>
+        </Separator>
+        <Command>
+          <ID>{098BFF7B-F6A4-483E-A2B4-2182F43AD000}</ID>
+          <Icon>cm_markplus</Icon>
+          <Command>cm_MarkPlus</Command>
+        </Command>
+        <Command>
+          <ID>{1C9C76B9-7262-4938-BA1B-D669ECB5B0F9}</ID>
+          <Icon>cm_markminus</Icon>
+          <Command>cm_MarkMinus</Command>
+        </Command>
+        <Command>
+          <ID>{F22147EF-8AB5-4015-B00A-2AD78FD30F1E}</ID>
+          <Icon>cm_markinvert</Icon>
+          <Command>cm_MarkInvert</Command>
+        </Command>
+        <Separator>
+          <Style>False</Style>
+        </Separator>
+        <Command>
+          <ID>{B15F0477-8415-4D03-9F74-11F6380EAB0C}</ID>
+          <Icon>cm_packfiles</Icon>
+          <Command>cm_PackFiles</Command>
+        </Command>
+        <Command>
+          <ID>{1515F647-4956-4AEB-BDF3-46C03A60F956}</ID>
+          <Icon>cm_extractfiles</Icon>
+          <Command>cm_ExtractFiles</Command>
+        </Command>
+        <Separator>
+          <Style>False</Style>
+        </Separator>
+        <Command>
+          <ID>{CA86CBC5-6708-49D4-BEA0-187A9871A187}</ID>
+          <Icon>cm_networkconnect</Icon>
+          <Command>cm_NetworkConnect</Command>
+        </Command>
+        <Command>
+          <ID>{6C8BA27B-9FB6-4518-B7A6-B7E4D650661E}</ID>
+          <Icon>cm_search</Icon>
+          <Command>cm_Search</Command>
+        </Command>
+        <Command>
+          <ID>{8C7CBAC9-C399-49AA-82FB-C921354692D8}</ID>
+          <Icon>cm_multirename</Icon>
+          <Command>cm_MultiRename</Command>
+        </Command>
+        <Command>
+          <ID>{B4A606C2-37C7-4789-94AE-0599F5A9D7C9}</ID>
+          <Icon>cm_syncdirs</Icon>
+          <Command>cm_SyncDirs</Command>
+        </Command>
+        <Command>
+          <ID>{03D40597-3432-4FF0-84DA-104F6932058E}</ID>
+          <Icon>cm_copyfullnamestoclip</Icon>
+          <Command>cm_CopyFullNamesToClip</Command>
+        </Command>
+      </Row>
+    </MainToolbar>
+    <MiddleToolbar>
+      <Row>
         <Program>
           <ID>{6C3E1F2A-8B7D-4E5F-9A1B-1E4D5C6B7A80}</ID>
           <Icon>%DC_CONFIG_PATH%/tema.png</Icon>
@@ -11,51 +128,6 @@
           <Params />
           <StartPath />
         </Program>
-        <Program>
-          <ID>{6C3E1F2A-8B7D-4E5F-9A1B-1E4D5C6B7A81}</ID>
-          <Icon>/usr/share/lemeit-commander-grafico/acerca.png</Icon>
-          <Hint>Acerca de lemeit commander grafico</Hint>
-          <Command>xdg-open</Command>
-          <Params>/usr/share/lemeit-commander-grafico/acerca.html</Params>
-          <StartPath />
-        </Program>
-      </Row>
-    </MainToolbar>
-    <MiddleToolbar>
-      <Row>
-        <Command>
-          <ID>{B8A37EB9-3A3C-4D37-AE5F-2D892FDCF32F}</ID>
-          <Icon>cm_view</Icon>
-          <Command>cm_View</Command>
-        </Command>
-        <Command>
-          <ID>{B671228D-BB28-42B3-9A2F-02C49A010933}</ID>
-          <Icon>cm_edit</Icon>
-          <Command>cm_Edit</Command>
-        </Command>
-        <Command>
-          <ID>{D75B91EB-6BC5-4CE0-BCB8-C9097392A9D0}</ID>
-          <Icon>cm_copy</Icon>
-          <Command>cm_Copy</Command>
-        </Command>
-        <Command>
-          <ID>{9E340826-41E7-451A-824F-8AD026CE1F89}</ID>
-          <Icon>cm_rename</Icon>
-          <Command>cm_Rename</Command>
-        </Command>
-        <Separator>
-          <Style>True</Style>
-        </Separator>
-        <Command>
-          <ID>{4B773C60-34FC-4EAF-BFAF-E878EEBCC439}</ID>
-          <Icon>cm_packfiles</Icon>
-          <Command>cm_PackFiles</Command>
-        </Command>
-        <Command>
-          <ID>{A8FD596B-1249-491F-9B34-973EC56D8F77}</ID>
-          <Icon>cm_makedir</Icon>
-          <Command>cm_MakeDir</Command>
-        </Command>
       </Row>
     </MiddleToolbar>
   </Toolbars>
@@ -235,7 +307,7 @@
   </ToolTips>
   <Layout>
     <MainMenu>True</MainMenu>
-    <ButtonBar Enabled="True">
+    <ButtonBar Enabled="False">
       <FlatIcons>True</FlatIcons>
       <ButtonHeight>28</ButtonHeight>
       <IconSize>20</IconSize>
@@ -245,9 +317,9 @@
       <PathToBeRelativeTo>%COMMANDER_PATH%</PathToBeRelativeTo>
       <PathModifierElements>0</PathModifierElements>
     </ButtonBar>
-    <MiddleBar Enabled="False">
+    <MiddleBar Enabled="True">
       <FlatIcons>True</FlatIcons>
-      <ButtonHeight>24</ButtonHeight>
+      <ButtonHeight>26</ButtonHeight>
       <IconSize>16</IconSize>
       <ShowCaptions>False</ShowCaptions>
       <ReportErrorWithCommands>False</ReportErrorWithCommands>

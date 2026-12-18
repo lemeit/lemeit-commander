@@ -8,7 +8,7 @@
 set -eu
 SHARE="${LEMEIT_DC_SHARE:-/usr/share/lemeit-commander-grafico}"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}/lemeit-commander-grafico"
-VERSION_CONFIG=3   # subir cuando cambie la configuracion lemeit
+VERSION_CONFIG=4   # subir cuando cambie la configuracion lemeit
 mkdir -p "$CONF"
 
 TEMA=""

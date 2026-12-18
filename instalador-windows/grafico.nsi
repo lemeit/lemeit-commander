@@ -2,7 +2,7 @@
 !define NOMBRE "lemeit commander grafico"
 !define ID "lemeit-commander-grafico"
 !define LICENCIA "${RAIZ}\grafico\LICENSE"
-!define VERSION_CONFIG "3"
+!define VERSION_CONFIG "4"
 !define MUI_FINISHPAGE_RUN_FUNCTION Abrir
 !include "comun.nsh"
 !include "x64.nsh"
@@ -73,11 +73,13 @@ Section "Instalar"
 
   !insertmacro InstalarFuentes
 
+  SetOutPath "$INSTDIR"
+  File "${RAIZ}\logo\lemeit-commander.ico"
   SetOutPath "$PROFILE"
-  CreateShortcut "$SMPROGRAMS\lemeit commander grafico.lnk" "$INSTDIR\doublecmd\doublecmd.exe" "" "$INSTDIR\doublecmd\doublecmd.exe" 0 SW_SHOWNORMAL "" "Gestor de archivos de doble panel con la identidad de lemeit"
-  CreateShortcut "$DESKTOP\lemeit commander grafico.lnk" "$INSTDIR\doublecmd\doublecmd.exe" "" "$INSTDIR\doublecmd\doublecmd.exe" 0 SW_SHOWNORMAL "" "Gestor de archivos de doble panel con la identidad de lemeit"
+  CreateShortcut "$SMPROGRAMS\lemeit commander grafico.lnk" "$INSTDIR\doublecmd\doublecmd.exe" "" "$INSTDIR\lemeit-commander.ico" 0 SW_SHOWNORMAL "" "Gestor de archivos de doble panel con la identidad de lemeit"
+  CreateShortcut "$DESKTOP\lemeit commander grafico.lnk" "$INSTDIR\doublecmd\doublecmd.exe" "" "$INSTDIR\lemeit-commander.ico" 0 SW_SHOWNORMAL "" "Gestor de archivos de doble panel con la identidad de lemeit"
 
-  !insertmacro RegistrarDesinstalador "$INSTDIR\doublecmd\doublecmd.exe"
+  !insertmacro RegistrarDesinstalador "$INSTDIR\lemeit-commander.ico"
 SectionEnd
 
 Section "Uninstall"

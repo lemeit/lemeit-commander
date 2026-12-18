@@ -2538,7 +2538,7 @@ Topics:
 [Acerca de lemeit]
 About lemeit commander
 
-lemeit commander 0.4.0 is an edition of GNU Midnight Commander with the lemeit visual identity. It does not modify the program; it adds
+lemeit commander 0.4.1 is an edition of GNU Midnight Commander with the lemeit visual identity. It does not modify the program; it adds
 
 - 24-bit light and dark skins with the design.lemeit.ar palette.
 - Theme (☀ light / ☾ dark) and language switching from the F2 menu.

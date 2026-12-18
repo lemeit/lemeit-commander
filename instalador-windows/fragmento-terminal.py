@@ -4,7 +4,7 @@ d = "%LOCALAPPDATA%\\Programs\\lemeit-commander"
 print(json.dumps({
   "profiles": [{"name": "lemeit commander", "commandline": f"\"{d}\\lmc.cmd\"",
                 "startingDirectory": "%USERPROFILE%", "colorScheme": "lemeit oscuro",
-                "font": {"face": "JetBrains Mono", "size": 11}, "icon": f"{d}\\mc.exe"}],
+                "font": {"face": "JetBrains Mono", "size": 11}, "icon": f"{d}\\lemeit-commander.ico"}],
   "schemes": [
     {"name": "lemeit oscuro", "background": "#1A1612", "foreground": "#F2ECE4",
      "cursorColor": "#D9691F", "selectionBackground": "#3D2A1A",
