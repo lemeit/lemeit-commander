@@ -47,22 +47,32 @@ Copy-Item (Join-Path $Skins 'lemeit-*.ini') $dirSkins -Force
 Copy-Item (Join-Path $PSScriptRoot 'ayuda\mc.hlp*') (Join-Path $Destino 'share\help') -Force
 
 # Lanzador (lmc.cmd) y cambio de idioma.
-$lmc = (Get-Content (Join-Path $PSScriptRoot 'lmc.cmd') -Raw).Replace('__SKIN__', $Skin)
-Set-Content -Path (Join-Path $Destino 'lmc.cmd') -Value $lmc -Encoding ASCII
+Copy-Item (Join-Path $PSScriptRoot 'lmc.cmd') $Destino -Force
 Copy-Item (Join-Path $Raiz 'comun\idioma.sh') $Destino -Force
+Copy-Item (Join-Path $Raiz 'comun\tema.sh') $Destino -Force
 
-# Opciones de idioma en el menu de usuario (F2), sin pisar lo que ya tenga.
-# Se escribe en UTF-8 sin BOM para que MC lea bien la primera linea.
+# Opciones de tema e idioma en el menu de usuario (F2), sin pisar lo que ya tenga.
+# Se escribe en UTF-8 sin BOM y con shell_patterns en la primera linea, como pide MC.
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$bloque = [IO.File]::ReadAllText((Join-Path $Raiz 'comun\menu-idioma.txt'), $utf8)
 $dirMc = Join-Path $env:APPDATA 'Midnight Commander'
 $menuUsuario = Join-Path $dirMc 'menu'
 New-Item -ItemType Directory -Force -Path $dirMc | Out-Null
+$bloques = @('tema', 'idioma')
 if (-not (Test-Path $menuUsuario)) {
     $base = [IO.File]::ReadAllText((Join-Path $Destino 'etc\mc.menu'), $utf8)
-    [IO.File]::WriteAllText($menuUsuario, $bloque + $base, $utf8)
-} elseif (-not (Select-String -Path $menuUsuario -Pattern '>>> lemeit-commander' -Quiet)) {
-    [IO.File]::AppendAllText($menuUsuario, "`n" + $bloque, $utf8)
+    $patron = ($base -split "`n" | Where-Object { $_ -match '^shell_patterns=' } | Select-Object -First 1)
+    $resto = ($base -split "`n" | Where-Object { $_ -notmatch '^shell_patterns=' }) -join "`n"
+    $texto = ''
+    if ($patron) { $texto = $patron.TrimEnd("`r") + "`n" }
+    foreach ($b in $bloques) { $texto += [IO.File]::ReadAllText((Join-Path $Raiz "comun\menu-$b.txt"), $utf8) }
+    [IO.File]::WriteAllText($menuUsuario, $texto + $resto, $utf8)
+} else {
+    foreach ($b in $bloques) {
+        if (-not (Select-String -Path $menuUsuario -Pattern ">>> lemeit-commander: $b" -SimpleMatch -Quiet)) {
+            $bloque = [IO.File]::ReadAllText((Join-Path $Raiz "comun\menu-$b.txt"), $utf8)
+            [IO.File]::AppendAllText($menuUsuario, "`n" + $bloque, $utf8)
+        }
+    }
 }
 
 # Titulo de ventana propio: que MC no lo cambie por "mc [usuario@equipo]:carpeta".
@@ -82,6 +92,7 @@ if (-not (Test-Path $ini)) {
 # Idioma inicial: espanol (solo si el usuario todavia no eligio otro).
 $dirLemeit = Join-Path $env:APPDATA 'lemeit'
 New-Item -ItemType Directory -Force -Path $dirLemeit | Out-Null
+[IO.File]::WriteAllText((Join-Path $dirLemeit 'tema'), "$Tema`n", $utf8)
 if (-not (Test-Path (Join-Path $dirLemeit 'idioma'))) {
     [IO.File]::WriteAllText((Join-Path $dirLemeit 'idioma'), "es`n", $utf8)
 }

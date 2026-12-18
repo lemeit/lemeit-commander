@@ -1,8 +1,8 @@
 # lemeit commander
 
 [![descargas: Releases](https://img.shields.io/badge/descargas-Releases-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases)
-[![texto: 0.3.0](https://img.shields.io/badge/texto-0.3.0-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.3.0)
-[![gráfico: 0.1.0](https://img.shields.io/badge/gr%C3%A1fico-0.1.0-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.1.0)
+[![texto: 0.4.0](https://img.shields.io/badge/texto-0.4.0-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.4.0)
+[![gráfico: 0.2.0](https://img.shields.io/badge/gr%C3%A1fico-0.2.0-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.2.0)
 [![diseño: design.lemeit.ar](https://img.shields.io/badge/dise%C3%B1o-design.lemeit.ar-009688?style=flat-square&labelColor=555555)](https://design.lemeit.ar)
 [![licencia: GPL](https://img.shields.io/badge/licencia-GPL-009688?style=flat-square&labelColor=555555)](#créditos-y-licencias)
 
@@ -22,9 +22,24 @@ agregan skins, colores, configuración, lanzadores e integración. Así las
 actualizaciones de seguridad de Midnight Commander y Double Commander llegan
 solas.
 
-| Texto (oscuro) | Gráfico (oscuro) |
+## Cómo se ven
+
+Las dos versiones tienen tema oscuro y claro, como los sitios de lemeit. En la
+gráfica se cambia con el botón luna/sol de la barra, y en la de texto desde el
+menú **F2**. El programa se vuelve a abrir solo, en las mismas carpetas.
+
+| | Oscuro 🌙 | Claro ☀️ |
+|---|---|---|
+| **Gráfico** | ![gráfico oscuro](capturas/grafico-oscuro.png) | ![gráfico claro](capturas/grafico-claro.png) |
+| **Texto** | ![texto oscuro](capturas/texto-oscuro.png) | ![texto claro](capturas/texto-claro.png) |
+
+| Cambio de tema e idioma (F2) | Acerca de lemeit commander (F1) |
 |---|---|
-| ![texto](texto/captura-oscuro.png) | ![gráfico](grafico/captura-simple-oscuro.png) |
+| ![menú F2](capturas/texto-menu-tema.png) | ![acerca de](capturas/texto-acerca.png) |
+
+En la gráfica, el botón ⓘ abre la página **Acerca de lemeit commander gráfico**,
+con lo que aporta lemeit, los links y los créditos. La ventana Acerca de propia
+de Double Commander sigue en el menú Ayuda, con sus autores.
 
 ## Instalar en Debian
 
@@ -33,11 +48,11 @@ y en la carpeta donde quedó:
 
 ```sh
 # versión de texto (Debian 12/13, Ubuntu 24.04+)
-sudo apt install ./lemeit-commander_0.3.0_all.deb
+sudo apt install ./lemeit-commander_0.4.0_all.deb
 lmc
 
 # versión gráfica (Debian 13 "trixie" o más nuevo)
-sudo apt install ./lemeit-commander-grafico_0.1.0_all.deb
+sudo apt install ./lemeit-commander-grafico_0.2.0_all.deb
 lemeit-dc
 ```
 
@@ -52,8 +67,8 @@ y ejecutalo con doble clic:
 
 | Versión | Instalador |
 |---|---|
-| Texto | `lemeit-commander-0.3.0-windows.exe` (usa mcwin32, el port nativo de Midnight Commander) |
-| Gráfico | `lemeit-commander-grafico-0.1.0-windows.exe` (usa Double Commander portable, 64 bits) |
+| Texto | `lemeit-commander-0.4.0-windows.exe` (usa mcwin32, el port nativo de Midnight Commander) |
+| Gráfico | `lemeit-commander-grafico-0.2.0-windows.exe` (usa Double Commander portable, 64 bits) |
 
 Se instala solo para tu usuario, sin permisos de administrador y sin internet:
 el instalador ya trae el programa base oficial, sin modificar, y la fuente

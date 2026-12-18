@@ -11,6 +11,28 @@ Name "${NOMBRE} ${VERSION}"
 OutFile "${SALIDA}"
 InstallDir "$LOCALAPPDATA\Programs\lemeit-commander"
 
+; Agrega un bloque del menú F2 si el menú del usuario todavía no lo tiene.
+!macro AgregarBloque NOMBRE
+  StrCpy $4 "no"
+  ClearErrors
+  FileOpen $3 "$2\menu" r
+  ${Do}
+    FileRead $3 $5
+    ${If} ${Errors}
+      ${Break}
+    ${EndIf}
+    ${StrStr} $6 $5 ">>> lemeit-commander: ${NOMBRE}"
+    ${If} $6 != ""
+      StrCpy $4 "si"
+      ${Break}
+    ${EndIf}
+  ${Loop}
+  FileClose $3
+  ${If} $4 == "no"
+    ${FileJoin} "$2\menu" "$PLUGINSDIR\menu-agregado-${NOMBRE}" "$2\menu"
+  ${EndIf}
+!macroend
+
 Function Abrir
   SetOutPath "$PROFILE"
   Exec '"$INSTDIR\lmc.cmd"'
@@ -22,39 +44,32 @@ Section "Instalar"
   File /r "${B}\texto\app\*.*"
   InitPluginsDir
   SetOutPath "$PLUGINSDIR"
-  File "${B}\texto\extra\menu-agregado"
+  File "${B}\texto\extra\menu-agregado-tema"
+  File "${B}\texto\extra\menu-agregado-idioma"
 
-  ; Menú de usuario (F2) con el cambio de idioma, sin pisar lo que ya tenga.
+  ; Menú de usuario (F2) con el cambio de tema e idioma, sin pisar lo que ya tenga.
   StrCpy $2 "$APPDATA\Midnight Commander"
   CreateDirectory "$2"
-  ${IfNot} ${FileExists} "$2\menu"
+  ${If} ${FileExists} "$2\menu"
+    !insertmacro AgregarBloque "tema"
+    !insertmacro AgregarBloque "idioma"
+  ${Else}
     SetOutPath "$2"
     File "/oname=menu" "${B}\texto\extra\menu-inicial"
-  ${Else}
-    StrCpy $4 "no"
-    ClearErrors
-    FileOpen $3 "$2\menu" r
-    ${Do}
-      FileRead $3 $5
-      ${If} ${Errors}
-        ${Break}
-      ${EndIf}
-      ${StrStr} $6 $5 ">>> lemeit-commander"
-      ${If} $6 != ""
-        StrCpy $4 "si"
-        ${Break}
-      ${EndIf}
-    ${Loop}
-    FileClose $3
-    ${If} $4 == "no"
-      ${FileJoin} "$2\menu" "$PLUGINSDIR\menu-agregado" "$2\menu"
-    ${EndIf}
   ${EndIf}
 
   ; Título de ventana propio (solo si todavía no hay configuración de MC).
   ${IfNot} ${FileExists} "$2\ini"
     SetOutPath "$2"
     File "/oname=ini" "${B}\texto\extra\ini"
+  ${EndIf}
+
+  ; Tema inicial: oscuro (se cambia desde F2).
+  CreateDirectory "$APPDATA\lemeit"
+  ${IfNot} ${FileExists} "$APPDATA\lemeit\tema"
+    FileOpen $3 "$APPDATA\lemeit\tema" w
+    FileWrite $3 "oscuro$\n"
+    FileClose $3
   ${EndIf}
 
   ; Idioma inicial: español.

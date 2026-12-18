@@ -1,0 +1,8 @@
+# >>> lemeit-commander: tema (no borrar esta linea)
+c       ☀ Tema claro
+        sh "$LEMEIT_TEMA_SH" claro %d %D
+
+u       ☾ Tema oscuro
+        sh "$LEMEIT_TEMA_SH" oscuro %d %D
+# <<< lemeit-commander: tema
+

@@ -1,6 +1,6 @@
 # lemeit commander
 
-[![versión: 0.3.0](https://img.shields.io/badge/versi%C3%B3n-0.3.0-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.3.0)
+[![versión: 0.4.0](https://img.shields.io/badge/versi%C3%B3n-0.4.0-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.4.0)
 [![motor: Midnight Commander](https://img.shields.io/badge/motor-Midnight%20Commander-009688?style=flat-square&labelColor=555555)](https://github.com/MidnightCommander/mc)
 [![licencia: GPL-3.0-or-later](https://img.shields.io/badge/licencia-GPL--3.0--or--later-009688?style=flat-square&labelColor=555555)](LICENSE)
 
@@ -22,9 +22,18 @@ llegan solas.
 - `skins/lemeit-dark16M.ini` y `skins/lemeit-light16M.ini`: skins de 24 bits con
   los tokens de `lemeit-theme.css` (fondo `#1A1612`/`#FAF7F2`, acento
   `#D9691F`/`#9B3D00`, estados good/moderate/bad, teal `#009688`).
-- Lanzador `lemeit-commander` (alias `lmc`). Tema: `LEMEIT_TEMA=claro lmc`.
+- Lanzador `lemeit-commander` (alias `lmc`).
+- Cambio de tema desde el programa: **F2** (menu de usuario) > "☀ Tema claro"
+  o "☾ Tema oscuro". Se reabre solo en las mismas carpetas (en Windows, salí
+  con F10). También `LEMEIT_TEMA=claro lmc`.
 - Cambio de idioma desde el programa: **F2** (menu de usuario) >
   "Idioma: Español" o "Language: English". Arranca en español por defecto.
+- Ayuda (F1) con la sección "Acerca de lemeit commander": qué aporta lemeit,
+  links y créditos.
+
+| Oscuro | Claro |
+|---|---|
+| ![oscuro](../capturas/texto-oscuro.png) | ![claro](../capturas/texto-claro.png) |
 - Debian: entrada en el menu de aplicaciones.
 - Windows: acceso en el menu Inicio, `lmc` en el PATH y perfil de Windows
   Terminal con esquema de colores lemeit y fuente JetBrains Mono.
@@ -33,18 +42,18 @@ llegan solas.
 
 Con el `.deb` de [Releases](https://github.com/lemeit/lemeit-commander/releases):
 
-    sudo apt install ./lemeit-commander_0.3.0_all.deb
+    sudo apt install ./lemeit-commander_0.4.0_all.deb
     lmc
 
 O armándolo desde esta carpeta:
 
     sudo apt install mc dpkg-dev
-    sh debian/build-deb.sh            # genera dist/lemeit-commander_0.3.0_all.deb
-    sudo apt install ./dist/lemeit-commander_0.3.0_all.deb
+    sh debian/build-deb.sh            # genera dist/lemeit-commander_0.4.0_all.deb
+    sudo apt install ./dist/lemeit-commander_0.4.0_all.deb
 
 ## Windows
 
-Lo más fácil: bajá `lemeit-commander-0.3.0-windows.exe` de
+Lo más fácil: bajá `lemeit-commander-0.4.0-windows.exe` de
 [Releases](https://github.com/lemeit/lemeit-commander/releases) y ejecutalo con doble clic.
 Si Windows avisa que protegió tu PC, tocá **Más información** y **Ejecutar de todas formas**.
 

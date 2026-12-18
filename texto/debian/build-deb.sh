@@ -3,7 +3,7 @@
 # Uso: sh debian/build-deb.sh   (desde la raiz del proyecto; requiere dpkg-deb)
 set -eu
 MAINTAINER="${MAINTAINER:-lemeit <root@localhost>}"
-VERSION="${VERSION:-0.3.0}"
+VERSION="${VERSION:-0.4.0}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${OUT:-$ROOT/dist}"
 STAGE="$(mktemp -d)"
@@ -16,10 +16,12 @@ install -d "$STAGE/DEBIAN" "$STAGE/usr/bin" "$STAGE/usr/share/mc/skins" \
 install -m 0755 "$ROOT/debian/lemeit-commander" "$STAGE/usr/bin/lemeit-commander"
 ln -s lemeit-commander "$STAGE/usr/bin/lmc"
 install -m 0755 "$ROOT/comun/idioma.sh" "$STAGE/usr/share/lemeit-commander/idioma.sh"
-install -m 0644 "$ROOT/comun/marca-ayuda.pl" "$STAGE/usr/share/lemeit-commander/marca-ayuda.pl"
+install -m 0755 "$ROOT/comun/tema.sh" "$STAGE/usr/share/lemeit-commander/tema.sh"
+sed "s/{LEMEIT_VERSION} \/\/ ''/{LEMEIT_VERSION} \/\/ '$VERSION'/" "$ROOT/comun/marca-ayuda.pl" > "$STAGE/usr/share/lemeit-commander/marca-ayuda.pl"
+chmod 0644 "$STAGE/usr/share/lemeit-commander/marca-ayuda.pl"
 install -m 0755 "$ROOT/debian/postinst" "$ROOT/debian/postrm" "$STAGE/DEBIAN/"
 install -m 0644 "$ROOT/debian/triggers" "$STAGE/DEBIAN/triggers"
-install -m 0644 "$ROOT/comun/menu-idioma.txt" "$STAGE/usr/share/lemeit-commander/menu-idioma.txt"
+install -m 0644 "$ROOT/comun/menu-idioma.txt" "$ROOT/comun/menu-tema.txt" "$STAGE/usr/share/lemeit-commander/"
 install -m 0644 "$ROOT"/skins/lemeit-*.ini "$STAGE/usr/share/mc/skins/"
 install -m 0644 "$ROOT/debian/lemeit-commander.desktop" "$STAGE/usr/share/applications/"
 install -m 0644 "$ROOT/README.md" "$STAGE/usr/share/doc/lemeit-commander/README.md"

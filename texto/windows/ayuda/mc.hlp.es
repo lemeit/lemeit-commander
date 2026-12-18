@@ -1984,7 +1984,9 @@ Esta es la pantalla principal de ayuda de lemeit commander.
 
 Puede pulsar la tecla «Intro»How to use help para aprender a navegar por el sistema de ayuda, o acceder directamente a los contenidosContents.
 
-lemeit commander es una edición de GNU Midnight Commander con la identidad visual de lemeit (design.lemeit.ar). Para cambiar el idioma, use F2.
+lemeit commander es una edición de GNU Midnight Commander con la identidad visual de lemeit (design.lemeit.ar). Para cambiar el idioma o el tema claro u oscuro, use F2.
+
+Qué aporta lemeit y links: Acerca de lemeit commanderAcerca de lemeit.
 
 GNU Midnight Commander es obra de sus autoresAUTHORS.
 
@@ -2670,3 +2672,24 @@ end:
     Sistema de archivos SFTP (FTP sobre SSH)SFTP (SSH File Transfer Protocol) filesystem
     Sistema de archivos de RecuperaciónUndelete File System
     
+[Acerca de lemeit]
+Acerca de lemeit commander
+
+lemeit commander 0.4.0 es una edición de GNU Midnight Commander con la identidad visual de lemeit. No modifica el programa: le agrega
+
+- Skins de 24 bits clara y oscura con la paleta de design.lemeit.ar.
+- Cambio de tema (☀ claro / ☾ oscuro) e idioma desde el menú F2.
+- Esta ayuda con el logo y los textos de lemeit commander.
+- Lanzador lmc, instalador para Windows y paquete para Debian.
+
+Links
+
+  Código y descargas   https://github.com/lemeit/lemeit-commander
+  Sistema de diseño    https://design.lemeit.ar
+  Profe Lamaita        https://profe.lemeit.ar
+  Documentación        https://wiki.lemeit.ar
+
+Créditos
+
+GNU Midnight Commander es obra de sus autoresAUTHORS y se distribuye bajo la Licencia Pública General de GNULicencia GNU. lemeit commander es software libre bajo la misma licencia (GPL-3.0 o posterior). Hecho por Luciano Lamaita (lemeit).
+

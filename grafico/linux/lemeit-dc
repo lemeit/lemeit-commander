@@ -4,9 +4,11 @@
 #   --tema        cambia el tema y lo recuerda para las proximas veces
 #   --reinstalar  vuelve a la configuracion lemeit original (guarda copia .bak)
 # Tambien se puede forzar con la variable LEMEIT_TEMA=claro|oscuro.
+# Dentro del programa, el boton luna/sol de la barra alterna el tema.
 set -eu
 SHARE="${LEMEIT_DC_SHARE:-/usr/share/lemeit-commander-grafico}"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}/lemeit-commander-grafico"
+VERSION_CONFIG=3   # subir cuando cambie la configuracion lemeit
 mkdir -p "$CONF"
 
 TEMA=""
@@ -24,17 +26,43 @@ if [ -n "$TEMA" ]; then
         *) echo "Tema desconocido: $TEMA (usa oscuro o claro)" >&2; exit 2 ;;
     esac
 fi
-TEMA="${LEMEIT_TEMA:-$(cat "$CONF/tema" 2>/dev/null || echo oscuro)}"
-[ "$TEMA" = claro ] || TEMA=oscuro
+if [ -n "${LEMEIT_TEMA:-}" ]; then
+    echo "$LEMEIT_TEMA" > "$CONF/tema"
+fi
 
-if [ ! -f "$CONF/doublecmd.xml" ] || [ "$REINSTALAR" = 1 ]; then
+# Configuracion lemeit: la primera vez, con --reinstalar, o cuando una version
+# nueva del paquete la cambia (se guarda copia .bak de la anterior).
+if [ ! -f "$CONF/doublecmd.xml" ] || [ "$REINSTALAR" = 1 ] ||
+   [ "$(cat "$CONF/version-config" 2>/dev/null)" != "$VERSION_CONFIG" ]; then
     for f in doublecmd.xml colors.json doublecmd.cfg; do
         [ -f "$CONF/$f" ] && cp "$CONF/$f" "$CONF/$f.bak"
         cp "$SHARE/config/$f" "$CONF/$f"
     done
+    echo "$VERSION_CONFIG" > "$CONF/version-config"
 fi
 
-# Las ventanas (menus, dialogos, barras) toman los colores del tema GTK lemeit;
-# Double Commander elige solo los colores claros u oscuros de los paneles.
-export GTK2_RC_FILES="$SHARE/gtkrc-lemeit-$TEMA"
-exec doublecmd --config-dir="$CONF" "$@"
+while :; do
+    rm -f "$CONF/reiniciar"
+    TEMA=$(cat "$CONF/tema" 2>/dev/null || echo oscuro)
+    [ "$TEMA" = claro ] || TEMA=oscuro
+    # Icono del boton: luna en oscuro, sol en claro.
+    if [ "$TEMA" = claro ]; then
+        cp "$SHARE/tema-sol.png" "$CONF/tema.png"
+    else
+        cp "$SHARE/tema-luna.png" "$CONF/tema.png"
+    fi
+    # Las ventanas (menus, dialogos, barras) toman los colores del tema GTK lemeit;
+    # Double Commander elige solo los colores claros u oscuros de los paneles.
+    export GTK2_RC_FILES="$SHARE/gtkrc-lemeit-$TEMA"
+    doublecmd --config-dir="$CONF" "$@" &
+    pid=$!
+    echo "$pid" > "$CONF/pid"
+    estado=0
+    wait "$pid" || estado=$?
+    rm -f "$CONF/pid"
+    if [ -f "$CONF/reiniciar" ]; then
+        set --   # Double Commander recupera solo sus pestañas
+        continue
+    fi
+    exit "$estado"
+done

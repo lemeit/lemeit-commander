@@ -29,7 +29,8 @@ my %texto = (
         . "Puede pulsar la tecla \x01«Intro»\x02How to use help\x03 para aprender a navegar por el sistema de ayuda, "
         . "o acceder directamente a los \x01contenidos\x02Contents\x03.\n\n"
         . "lemeit commander es una edición de \x08GNU Midnight Commander\x0b con la identidad visual de lemeit "
-        . "(design.lemeit.ar). Para cambiar el idioma, use F2.\n\n"
+        . "(design.lemeit.ar). Para cambiar el idioma o el tema claro u oscuro, use F2.\n\n"
+        . "Qué aporta lemeit y links: \x01Acerca de lemeit commander\x02Acerca de lemeit\x03.\n\n"
         . "GNU Midnight Commander es obra de sus \x01autores\x02AUTHORS\x03.\n\n"
         . "lemeit commander NO INCLUYE NINGÚN TIPO DE \x01GARANTÍA\x02Warranty\x03. Es software libre, y su "
         . "redistribución es bienvenida en los términos de la \x01Licencia Pública General de GNU (GPL)\x02Licencia GNU\x03, "
@@ -38,11 +39,51 @@ my %texto = (
         . "To learn more on how to use the interactive help facility just press \x01Enter\x02How to use help\x03.  "
         . "You may want to go directly to the help \x01contents\x02Contents\x03.\n\n"
         . "lemeit commander is an edition of \x08GNU Midnight Commander\x0b with the lemeit visual identity "
-        . "(design.lemeit.ar). To change the language, press F2.\n\n"
+        . "(design.lemeit.ar). To change the language or the light/dark theme, press F2.\n\n"
+        . "What lemeit adds, and links: \x01About lemeit commander\x02Acerca de lemeit\x03.\n\n"
         . "GNU Midnight Commander is written by its \x01authors\x02AUTHORS\x03.\n\n"
         . "lemeit commander comes with ABSOLUTELY NO \x01WARRANTY\x02Warranty\x03. This is free software, and you are "
         . "welcome to redistribute it under terms of \x01GNU General Public License\x02License\x03.\n\n",
 );
+
+# Nodo "Acerca de lemeit": aporte de lemeit, links y creditos.
+my %acerca = (
+    es => "\x04[Acerca de lemeit]\n\x08Acerca de lemeit commander\x0b\n\n"
+        . "\x08lemeit commander\x0b __VERSION__ es una edición de GNU Midnight Commander "
+        . "con la identidad visual de lemeit. No modifica el programa: le agrega\n\n"
+        . "- Skins de 24 bits clara y oscura con la paleta de design.lemeit.ar.\n"
+        . "- Cambio de tema (☀ claro / ☾ oscuro) e idioma desde el menú F2.\n"
+        . "- Esta ayuda con el logo y los textos de lemeit commander.\n"
+        . "- Lanzador lmc, instalador para Windows y paquete para Debian.\n\n"
+        . "\x08Links\x0b\n\n"
+        . "  Código y descargas   https://github.com/lemeit/lemeit-commander\n"
+        . "  Sistema de diseño    https://design.lemeit.ar\n"
+        . "  Profe Lamaita        https://profe.lemeit.ar\n"
+        . "  Documentación        https://wiki.lemeit.ar\n\n"
+        . "\x08Créditos\x0b\n\n"
+        . "GNU Midnight Commander es obra de sus \x01autores\x02AUTHORS\x03 y se distribuye bajo la "
+        . "\x01Licencia Pública General de GNU\x02Licencia GNU\x03. "
+        . "lemeit commander es software libre bajo la misma licencia (GPL-3.0 o posterior). "
+        . "Hecho por Luciano Lamaita (lemeit).\n\n",
+    en => "\x04[Acerca de lemeit]\n\x08About lemeit commander\x0b\n\n"
+        . "\x08lemeit commander\x0b __VERSION__ is an edition of GNU Midnight Commander "
+        . "with the lemeit visual identity. It does not modify the program; it adds\n\n"
+        . "- 24-bit light and dark skins with the design.lemeit.ar palette.\n"
+        . "- Theme (☀ light / ☾ dark) and language switching from the F2 menu.\n"
+        . "- This help with the lemeit commander logo and texts.\n"
+        . "- The lmc launcher, a Windows installer and a Debian package.\n\n"
+        . "\x08Links\x0b\n\n"
+        . "  Code and downloads   https://github.com/lemeit/lemeit-commander\n"
+        . "  Design system        https://design.lemeit.ar\n"
+        . "  Profe Lamaita        https://profe.lemeit.ar\n"
+        . "  Documentation        https://wiki.lemeit.ar\n\n"
+        . "\x08Credits\x0b\n\n"
+        . "GNU Midnight Commander is written by its \x01authors\x02AUTHORS\x03 and released under the "
+        . "\x01GNU General Public License\x02License\x03. "
+        . "lemeit commander is free software under the same license (GPL-3.0 or later). "
+        . "Made by Luciano Lamaita (lemeit).\n\n",
+);
+my $version = $ENV{LEMEIT_VERSION} // '';
 
 # Nodos que hablan del proyecto original o de la licencia: no se tocan.
 my %intacto = map { $_ => 1 } ('AUTHORS', 'AVAILABILITY', 'BUGS', 'TRANSLATION', 'SEE ALSO',
@@ -60,7 +101,8 @@ for my $p (@partes) {
         $p =~ s/(?:GNU )?Midnight Commander/lemeit commander/g;
     }
 }
-my $marcado = join '', @partes;
+(my $nodo_acerca = $acerca{$idioma}) =~ s/__VERSION__ ?/$version ? "$version " : ""/e;
+my $marcado = join '', @partes, $nodo_acerca;
 die "No encontre la pantalla principal en $origen\n" if $marcado eq $ayuda;
 
 open my $out, '>:raw', $destino or die "No puedo escribir $destino: $!\n";

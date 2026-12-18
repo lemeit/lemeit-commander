@@ -80,7 +80,11 @@ if (-not (Test-Path (Join-Path $Ajustes 'doublecmd.inf'))) {
     New-Item -ItemType File -Path (Join-Path $Ajustes 'doublecmd.inf') | Out-Null
 }
 $xml = Join-Path $Ajustes 'doublecmd.xml'
-if ((Test-Path $xml) -and -not $Reinstalar) {
+# Version de la configuracion lemeit: si cambio, se reemplaza (con copia .bak).
+$VersionConfig = '3'
+$marca = Join-Path $Ajustes 'lemeit-version-config'
+$vieja = (Test-Path $marca) -and ((Get-Content $marca -Raw).Trim() -eq $VersionConfig)
+if ((Test-Path $xml) -and $vieja -and -not $Reinstalar) {
     Write-Host 'Ya hay una configuracion; la dejo como esta (usa -Reinstalar para pisarla).'
 } else {
     foreach ($f in 'doublecmd.xml', 'colors.json') {
@@ -89,6 +93,22 @@ if ((Test-Path $xml) -and -not $Reinstalar) {
         Copy-Item -Force (Join-Path $Config $f) $dst
     }
 }
+Set-Content -Encoding ASCII -Path $marca -Value $VersionConfig
+
+# Boton luna/sol (cambiar-tema.cmd) y boton (i) con la pagina Acerca de.
+Copy-Item -Force (Join-Path $PSScriptRoot 'cambiar-tema.cmd') $Dc
+Copy-Item -Force (Join-Path $Raiz 'iconos\acerca.png') $Dc
+$html = [IO.File]::ReadAllText((Join-Path $Raiz 'acerca\acerca.html')).Replace('__VERSION__', '0.2.0')
+[IO.File]::WriteAllText((Join-Path $Dc 'acerca.html'), $html, (New-Object System.Text.UTF8Encoding($false)))
+Copy-Item -Force (Join-Path $Raiz 'iconos\tema-*.png') $Ajustes
+$oscuro = switch ($Tema) {
+    'oscuro' { $true }
+    'claro'  { $false }
+    default  { (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -ErrorAction SilentlyContinue).AppsUseLightTheme -eq 0 }
+}
+$icono = if ($oscuro) { 'tema-luna.png' } else { 'tema-sol.png' }
+Copy-Item -Force (Join-Path $Ajustes $icono) (Join-Path $Ajustes 'tema.png')
+
 # Tema: 1 = sigue a Windows, 2 = siempre oscuro, 3 = siempre claro.
 $modo = @{ auto = 1; oscuro = 2; claro = 3 }[$Tema]
 Set-Content -Encoding ASCII -Path (Join-Path $Ajustes 'doublecmd.cfg') `

@@ -1,6 +1,6 @@
 # lemeit commander gráfico
 
-[![versión: 0.1.0](https://img.shields.io/badge/versi%C3%B3n-0.1.0-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.1.0)
+[![versión: 0.2.0](https://img.shields.io/badge/versi%C3%B3n-0.2.0-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.2.0)
 [![motor: Double Commander](https://img.shields.io/badge/motor-Double%20Commander-009688?style=flat-square&labelColor=555555)](https://doublecmd.sourceforge.io/)
 [![licencia: GPL-2.0-or-later](https://img.shields.io/badge/licencia-GPL--2.0--or--later-009688?style=flat-square&labelColor=555555)](LICENSE)
 
@@ -16,7 +16,7 @@ el programa: le pone la configuración, los colores y el tema lemeit.
 
 | Oscuro | Claro |
 |---|---|
-| ![oscuro](captura-simple-oscuro.png) | ![claro](captura-simple-claro.png) |
+| ![oscuro](../capturas/grafico-oscuro.png) | ![claro](../capturas/grafico-claro.png) |
 
 ## Qué cambia respecto de Double Commander tal cual
 
@@ -26,7 +26,9 @@ el programa: le pone la configuración, los colores y el tema lemeit.
   audio y video, documentos, bases de datos y temporales (los mismos que la versión de texto).
 - JetBrains Mono en paneles, visor, editor y consola.
 - Interfaz y títulos de columnas en español.
-- Modo simple: sin barra de iconos, sin botones de discos, sin línea de comandos,
+- Botón luna/sol en la barra para pasar de tema oscuro a claro (se reabre solo, con las mismas
+  pestañas), y botón ⓘ con la página "Acerca de lemeit commander gráfico".
+- Modo simple: barra con solo esos dos botones, sin botones de discos, sin línea de comandos,
   pestañas solo cuando abrís más de una, y columnas Nombre, Ext, Tamaño y Fecha
   (la de Nombre ocupa el ancho libre, fecha corta dd/mm/aa). Todo se vuelve a
   activar desde Configuración > Opciones > Disposición.
@@ -38,7 +40,7 @@ el programa: le pone la configuración, los colores y el tema lemeit.
 
 ```sh
 # bajá el .deb de https://github.com/lemeit/lemeit-commander/releases
-sudo apt install ./lemeit-commander-grafico_0.1.0_all.deb
+sudo apt install ./lemeit-commander-grafico_0.2.0_all.deb
 lemeit-dc                    # o "lemeit commander gráfico" en el menú
 lemeit-dc --tema claro       # cambia de tema y lo recuerda
 lemeit-dc --reinstalar       # vuelve a la configuración lemeit original
@@ -53,7 +55,7 @@ Double Commander que ya tengas.
 
 ## Windows 10/11 (64 bits)
 
-Lo más fácil: bajá `lemeit-commander-grafico-0.1.0-windows.exe` de
+Lo más fácil: bajá `lemeit-commander-grafico-0.2.0-windows.exe` de
 [Releases](https://github.com/lemeit/lemeit-commander/releases) y ejecutalo con doble clic.
 Si Windows avisa que protegió tu PC, tocá **Más información** y **Ejecutar de todas formas**.
 

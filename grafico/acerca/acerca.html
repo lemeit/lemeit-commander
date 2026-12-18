@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acerca de lemeit commander gráfico</title>
+<style>
+  :root { --bg:#FAF7F2; --surface:#FFFFFF; --border:#E0D9CC; --text:#2A211A; --dim:#6B5C4E;
+          --accent:#9B3D00; --teal:#00796B; --label:#555555; --chip:#009688; --chip-accent:#FF5722; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1A1612; --surface:#221E18; --border:#3D3028; --text:#F2ECE4; --dim:#C9BEB2;
+            --accent:#D9691F; --teal:#009688; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font: 15px/1.6 "JetBrains Mono", ui-monospace, Consolas, monospace; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 56px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h1 span { color: var(--accent); }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent);
+       margin: 32px 0 10px; }
+  p { margin: 8px 0; }
+  .sub { color: var(--dim); margin: 0 0 16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin: 12px 0 8px; }
+  .chip { display:inline-flex; font-size:12px; text-decoration:none; }
+  .chip b { background:var(--label); color:#fff; padding:2px 7px; font-weight:normal; }
+  .chip i { background:var(--chip); color:#fff; padding:2px 7px; font-style:normal; }
+  .chip.dest i { background:var(--chip-accent); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 18px; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  a { color: var(--teal); }
+  footer { margin-top: 36px; color: var(--dim); font-size: 13px; border-top:1px solid var(--border); padding-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>lemeit <span>commander</span> gráfico</h1>
+  <p class="sub">Gestor de archivos de doble panel con la identidad de design.lemeit.ar</p>
+  <div class="chips">
+    <a class="chip dest" href="https://github.com/lemeit/lemeit-commander/releases"><b>versión</b><i>__VERSION__</i></a>
+    <a class="chip" href="https://doublecmd.sourceforge.io/"><b>motor</b><i>Double Commander</i></a>
+    <a class="chip" href="https://design.lemeit.ar"><b>diseño</b><i>design.lemeit.ar</i></a>
+    <a class="chip" href="https://github.com/lemeit/lemeit-commander/blob/main/grafico/LICENSE"><b>licencia</b><i>GPL-2.0+</i></a>
+  </div>
+
+  <h2>Qué aporta lemeit</h2>
+  <div class="card">
+    <ul>
+      <li>Paleta lemeit clara y oscura en paneles, menús y diálogos, con el botón luna/sol para cambiar de tema.</li>
+      <li>Colores por tipo de archivo: carpetas, ejecutables, comprimidos, código, imágenes, audio y video, documentos.</li>
+      <li>Tipografía JetBrains Mono e interfaz y columnas en español.</li>
+      <li>Modo simple: solo lo esencial a la vista (todo se reactiva desde Configuración &gt; Opciones).</li>
+      <li>Instaladores para Windows y paquete para Debian.</li>
+    </ul>
+  </div>
+
+  <h2>Links</h2>
+  <ul>
+    <li>Código y descargas: <a href="https://github.com/lemeit/lemeit-commander">github.com/lemeit/lemeit-commander</a></li>
+    <li>Sistema de diseño: <a href="https://design.lemeit.ar">design.lemeit.ar</a></li>
+    <li>Profe Lamaita: <a href="https://profe.lemeit.ar">profe.lemeit.ar</a></li>
+    <li>Documentación de los proyectos: <a href="https://wiki.lemeit.ar">wiki.lemeit.ar</a></li>
+  </ul>
+
+  <h2>Créditos</h2>
+  <ul>
+    <li><a href="https://doublecmd.sourceforge.io/">Double Commander</a>, de Alexander Koblov y colaboradores, GPL-2.0 o posterior. Su ventana «Acerca de» (menú Ayuda) muestra la versión y los autores del programa.</li>
+    <li><a href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a>, SIL Open Font License 1.1.</li>
+  </ul>
+
+  <footer>lemeit commander gráfico __VERSION__ · Software libre, GPL-2.0 o posterior · Hecho por Luciano Lamaita (lemeit)</footer>
+</main>
+</body>
+</html>

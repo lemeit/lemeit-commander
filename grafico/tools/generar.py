@@ -196,7 +196,45 @@ def generar_xml(plataforma):
 
     # Modo simple: solo lo esencial a la vista. Todo se puede volver a
     # activar desde Configuracion > Opciones > Disposicion.
-    r.find("Layout/ButtonBar").set("Enabled", "False")  # barra de iconos
+    # Barra de iconos con un solo boton: luna/sol para cambiar de tema, como
+    # en los sitios de lemeit (luna = oscuro, sol = claro). El icono lo cambia
+    # el script cambiar-tema antes de reabrir el programa.
+    r.find("Layout/ButtonBar").set("Enabled", "True")
+    poner(r, "Layout/ButtonBar/FlatIcons", "True")
+    barra = r.find("Toolbars/MainToolbar")
+    for hijo in list(barra):
+        barra.remove(hijo)
+    fila = ET.SubElement(barra, "Row")
+    prog = ET.SubElement(fila, "Program")
+    sep = "\\" if plataforma == "windows" else "/"
+    for clave, valor in (
+        ("ID", "{6C3E1F2A-8B7D-4E5F-9A1B-1E4D5C6B7A80}"),
+        ("Icon", f"%DC_CONFIG_PATH%{sep}tema.png"),
+        ("Hint", "Tema claro / oscuro"),
+        ("Command", "%COMMANDER_PATH%\\cambiar-tema.cmd" if plataforma == "windows"
+         else "/usr/share/lemeit-commander-grafico/cambiar-tema"),
+        ("Params", ""),
+        ("StartPath", ""),
+    ):
+        ET.SubElement(prog, clave).text = valor
+    # Boton (i): pagina "Acerca de lemeit commander grafico" en el navegador.
+    # La ventana Acerca de de Double Commander esta compilada; se mantiene
+    # intacta en el menu Ayuda con sus creditos.
+    acerca = ET.SubElement(fila, "Program")
+    if plataforma == "windows":
+        icono, cmd, params = "%COMMANDER_PATH%\\acerca.png", "explorer.exe", '"%COMMANDER_PATH%\\acerca.html"'
+    else:
+        icono, cmd, params = ("/usr/share/lemeit-commander-grafico/acerca.png", "xdg-open",
+                              "/usr/share/lemeit-commander-grafico/acerca.html")
+    for clave, valor in (
+        ("ID", "{6C3E1F2A-8B7D-4E5F-9A1B-1E4D5C6B7A81}"),
+        ("Icon", icono),
+        ("Hint", "Acerca de lemeit commander grafico"),
+        ("Command", cmd),
+        ("Params", params),
+        ("StartPath", ""),
+    ):
+        ET.SubElement(acerca, clave).text = valor
     poner(r, "Layout/DriveBar1", "False")   # botones de discos/carpetas
     poner(r, "Layout/DriveBar2", "False")
     poner(r, "Layout/CmdLine", "False")     # linea de comandos

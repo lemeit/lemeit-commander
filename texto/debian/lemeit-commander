@@ -1,37 +1,54 @@
 #!/bin/sh
 # lemeit commander: lanza Midnight Commander con la identidad visual de lemeit.
-# Tema: LEMEIT_TEMA=oscuro (por defecto) o LEMEIT_TEMA=claro.
-# Idioma: se elige desde el menu de usuario (F2) y se guarda en ~/.config/lemeit/idioma.
+# Tema e idioma: se eligen desde el menu de usuario (F2) y se guardan en
+# ~/.config/lemeit/tema y ~/.config/lemeit/idioma. LEMEIT_TEMA=claro|oscuro
+# tambien cambia el tema (y lo recuerda).
 COMPARTIDO=/usr/share/lemeit-commander
 LEMEIT_CONF="${XDG_CONFIG_HOME:-$HOME/.config}/lemeit"
 LEMEIT_IDIOMA_SH="$COMPARTIDO/idioma.sh"
-export LEMEIT_CONF LEMEIT_IDIOMA_SH
-
-case "${LEMEIT_TEMA:-oscuro}" in
-    claro|light) skin=lemeit-light16M ;;
-    *)           skin=lemeit-dark16M ;;
+LEMEIT_TEMA_SH="$COMPARTIDO/tema.sh"
+export LEMEIT_CONF LEMEIT_IDIOMA_SH LEMEIT_TEMA_SH
+mkdir -p "$LEMEIT_CONF"
+case "${LEMEIT_TEMA:-}" in
+    claro|light) echo claro > "$LEMEIT_CONF/tema" ;;
+    oscuro|dark) echo oscuro > "$LEMEIT_CONF/tema" ;;
 esac
-if [ "$TERM" = "linux" ]; then
-    # La consola de texto de Linux no tiene color de 24 bits: skin clasica.
-    skin=default
-elif [ -z "$COLORTERM" ]; then
+unset LEMEIT_TEMA
+MC_SKIN_USUARIO="${MC_SKIN:-}"
+if [ "$TERM" != "linux" ] && [ -z "$COLORTERM" ]; then
     # tmux, ssh o sudo suelen perder COLORTERM; casi toda terminal actual lo soporta.
     COLORTERM=truecolor
     export COLORTERM
 fi
-MC_SKIN="${MC_SKIN:-$skin}"
-export MC_SKIN
 
-# Agrega las opciones de idioma al menu de usuario (F2), sin pisar lo que ya tenga.
+aplicar_tema() {
+    case "$(head -n1 "$LEMEIT_CONF/tema" 2>/dev/null)" in
+        claro) skin=lemeit-light16M ;;
+        *)     skin=lemeit-dark16M ;;
+    esac
+    # La consola de texto de Linux no tiene color de 24 bits: skin clasica.
+    [ "$TERM" = "linux" ] && skin=default
+    MC_SKIN="${MC_SKIN_USUARIO:-$skin}"
+    export MC_SKIN
+}
+
+# Agrega las opciones de tema e idioma al menu de usuario (F2), sin pisar lo que ya tenga.
 menu="${XDG_CONFIG_HOME:-$HOME/.config}/mc/menu"
-if ! grep -qs '>>> lemeit-commander' "$menu"; then
+if [ ! -f "$menu" ]; then
     mkdir -p "$(dirname "$menu")"
-    if [ -f "$menu" ]; then
-        cat "$COMPARTIDO/menu-idioma.txt" >> "$menu"
-    else
-        { cat "$COMPARTIDO/menu-idioma.txt"; cat /etc/mc/mc.menu 2>/dev/null; } > "$menu"
-    fi
+    { grep '^shell_patterns=' /etc/mc/mc.menu 2>/dev/null
+      cat "$COMPARTIDO/menu-tema.txt" "$COMPARTIDO/menu-idioma.txt"
+      grep -v '^shell_patterns=' /etc/mc/mc.menu 2>/dev/null; } > "$menu"
+elif ! head -n1 "$menu" | grep -q '^shell_patterns=' && grep -q '^shell_patterns=' "$menu"; then
+    # Version 0.3.0 dejaba shell_patterns fuera de la primera linea: se corrige.
+    { grep '^shell_patterns=' "$menu" | head -n1; grep -v '^shell_patterns=' "$menu"; } > "$menu.tmp" &&
+        mv "$menu.tmp" "$menu"
 fi
+for bloque in tema idioma; do
+    if ! grep -qs ">>> lemeit-commander: $bloque" "$menu"; then
+        { printf '\n'; cat "$COMPARTIDO/menu-$bloque.txt"; } >> "$menu"
+    fi
+done
 
 # Titulo de ventana propio: MC pondria "mc [usuario@equipo]:carpeta".
 ini="${XDG_CONFIG_HOME:-$HOME/.config}/mc/ini"
@@ -79,10 +96,11 @@ aplicar_idioma() {
 while :; do
     rm -f "$LEMEIT_CONF/reiniciar"
     aplicar_idioma
+    aplicar_tema
     mc "$@"
     estado=$?
     if [ -f "$LEMEIT_CONF/reiniciar" ]; then
-        # Cambio de idioma: reabrir en la misma carpeta.
+        # Cambio de idioma o de tema: reabrir en la misma carpeta.
         carpeta=$(sed -n 1p "$LEMEIT_CONF/reiniciar")
         otra=$(sed -n 2p "$LEMEIT_CONF/reiniciar")
         stty sane 2>/dev/null

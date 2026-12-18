@@ -2142,7 +2142,9 @@ This is the main help screen for lemeit commander.
 
 To learn more on how to use the interactive help facility just press EnterHow to use help.  You may want to go directly to the help contentsContents.
 
-lemeit commander is an edition of GNU Midnight Commander with the lemeit visual identity (design.lemeit.ar). To change the language, press F2.
+lemeit commander is an edition of GNU Midnight Commander with the lemeit visual identity (design.lemeit.ar). To change the language or the light/dark theme, press F2.
+
+What lemeit adds, and links: About lemeit commanderAcerca de lemeit.
 
 GNU Midnight Commander is written by its authorsAUTHORS.
 
@@ -2533,3 +2535,24 @@ Topics:
   ColorsColors
   SkinsSkins
     Description of secti
+[Acerca de lemeit]
+About lemeit commander
+
+lemeit commander 0.4.0 is an edition of GNU Midnight Commander with the lemeit visual identity. It does not modify the program; it adds
+
+- 24-bit light and dark skins with the design.lemeit.ar palette.
+- Theme (☀ light / ☾ dark) and language switching from the F2 menu.
+- This help with the lemeit commander logo and texts.
+- The lmc launcher, a Windows installer and a Debian package.
+
+Links
+
+  Code and downloads   https://github.com/lemeit/lemeit-commander
+  Design system        https://design.lemeit.ar
+  Profe Lamaita        https://profe.lemeit.ar
+  Documentation        https://wiki.lemeit.ar
+
+Credits
+
+GNU Midnight Commander is written by its authorsAUTHORS and released under the GNU General Public LicenseLicense. lemeit commander is free software under the same license (GPL-3.0 or later). Made by Luciano Lamaita (lemeit).
+
