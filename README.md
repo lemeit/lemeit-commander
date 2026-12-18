@@ -3,8 +3,8 @@
 # lemeit commander
 
 [![descargas: Releases](https://img.shields.io/badge/descargas-Releases-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases)
-[![texto: 0.4.1](https://img.shields.io/badge/texto-0.4.1-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.4.1)
-[![gráfico: 0.2.1](https://img.shields.io/badge/gr%C3%A1fico-0.2.1-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.2.1)
+[![texto: 0.4.2](https://img.shields.io/badge/texto-0.4.2-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.4.2)
+[![gráfico: 0.2.2](https://img.shields.io/badge/gr%C3%A1fico-0.2.2-009688?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.2.2)
 [![diseño: design.lemeit.ar](https://img.shields.io/badge/dise%C3%B1o-design.lemeit.ar-009688?style=flat-square&labelColor=555555)](https://design.lemeit.ar)
 [![licencia: GPL](https://img.shields.io/badge/licencia-GPL-009688?style=flat-square&labelColor=555555)](#créditos-y-licencias)
 
@@ -44,9 +44,11 @@ En la gráfica, el Acerca de es el de Double Commander (menú Ayuda), con sus au
 cambiarlo requiere recompilar el programa.
 
 Las dos versiones usan el logo de lemeit commander (dos paneles con la L de lemeit)
-en los accesos directos, el instalador y el menú de aplicaciones. La ventana abierta
-de la versión gráfica muestra el ícono de Double Commander, que está dentro de su
-ejecutable.
+en los accesos directos, el instalador y el menú de aplicaciones. En Windows la versión
+gráfica también lo muestra en la ventana y la barra de tareas (se cambia solo el ícono
+dentro de `doublecmd.exe`, ver `instalador-windows/FUENTES.txt`). En Debian la ventana
+usa el ícono del paquete `doublecmd`, que se comparte con otras instalaciones. El título
+de la ventana sigue diciendo "Double Commander": está fijo en el programa.
 
 ## Instalar en Debian
 
@@ -55,11 +57,11 @@ y en la carpeta donde quedó:
 
 ```sh
 # versión de texto (Debian 12/13, Ubuntu 24.04+)
-sudo apt install ./lemeit-commander_0.4.1_all.deb
+sudo apt install ./lemeit-commander_0.4.2_all.deb
 lmc
 
 # versión gráfica (Debian 13 "trixie" o más nuevo)
-sudo apt install ./lemeit-commander-grafico_0.2.1_all.deb
+sudo apt install ./lemeit-commander-grafico_0.2.2_all.deb
 lemeit-dc
 ```
 
@@ -74,8 +76,8 @@ y ejecutalo con doble clic:
 
 | Versión | Instalador |
 |---|---|
-| Texto | `lemeit-commander-0.4.1-windows.exe` (usa mcwin32, el port nativo de Midnight Commander) |
-| Gráfico | `lemeit-commander-grafico-0.2.1-windows.exe` (usa Double Commander portable, 64 bits) |
+| Texto | `lemeit-commander-0.4.2-windows.exe` (usa mcwin32, el port nativo de Midnight Commander) |
+| Gráfico | `lemeit-commander-grafico-0.2.2-windows.exe` (usa Double Commander portable, 64 bits) |
 
 Se instala solo para tu usuario, sin permisos de administrador y sin internet:
 el instalador ya trae el programa base oficial, sin modificar, y la fuente

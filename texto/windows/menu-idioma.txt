@@ -1,0 +1,8 @@
+# >>> lemeit-commander: idioma (no borrar esta linea)
+e       Idioma: Español
+        cmd.exe /c lemeit-idioma.cmd es
+
+i       Language: English
+        cmd.exe /c lemeit-idioma.cmd en
+# <<< lemeit-commander: idioma
+

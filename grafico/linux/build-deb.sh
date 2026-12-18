@@ -3,7 +3,7 @@
 # Uso: sh linux/build-deb.sh   (desde la raiz del proyecto; requiere dpkg-deb)
 set -eu
 MAINTAINER="${MAINTAINER:-lemeit <root@localhost>}"
-VERSION="${VERSION:-0.2.1}"
+VERSION="${VERSION:-0.2.2}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${OUT:-$ROOT/dist}"
 PKG=lemeit-commander-grafico

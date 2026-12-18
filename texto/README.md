@@ -1,6 +1,6 @@
 # lemeit commander
 
-[![versión: 0.4.1](https://img.shields.io/badge/versi%C3%B3n-0.4.1-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.4.1)
+[![versión: 0.4.2](https://img.shields.io/badge/versi%C3%B3n-0.4.2-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/texto-v0.4.2)
 [![motor: Midnight Commander](https://img.shields.io/badge/motor-Midnight%20Commander-009688?style=flat-square&labelColor=555555)](https://github.com/MidnightCommander/mc)
 [![licencia: GPL-3.0-or-later](https://img.shields.io/badge/licencia-GPL--3.0--or--later-009688?style=flat-square&labelColor=555555)](LICENSE)
 
@@ -24,8 +24,7 @@ llegan solas.
   `#D9691F`/`#9B3D00`, estados good/moderate/bad, teal `#009688`).
 - Lanzador `lemeit-commander` (alias `lmc`).
 - Cambio de tema desde el programa: **F2** (menu de usuario) > "☀ Tema claro"
-  o "☾ Tema oscuro". Se reabre solo en las mismas carpetas (en Windows, salí
-  con F10). También `LEMEIT_TEMA=claro lmc`.
+  o "☾ Tema oscuro". Se reabre solo en las mismas carpetas. También `LEMEIT_TEMA=claro lmc`.
 - Cambio de idioma desde el programa: **F2** (menu de usuario) >
   "Idioma: Español" o "Language: English". Arranca en español por defecto.
 - Ayuda (F1) con la sección "Acerca de lemeit commander": qué aporta lemeit,
@@ -42,18 +41,18 @@ llegan solas.
 
 Con el `.deb` de [Releases](https://github.com/lemeit/lemeit-commander/releases):
 
-    sudo apt install ./lemeit-commander_0.4.1_all.deb
+    sudo apt install ./lemeit-commander_0.4.2_all.deb
     lmc
 
 O armándolo desde esta carpeta:
 
     sudo apt install mc dpkg-dev
-    sh debian/build-deb.sh            # genera dist/lemeit-commander_0.4.1_all.deb
-    sudo apt install ./dist/lemeit-commander_0.4.1_all.deb
+    sh debian/build-deb.sh            # genera dist/lemeit-commander_0.4.2_all.deb
+    sudo apt install ./dist/lemeit-commander_0.4.2_all.deb
 
 ## Windows
 
-Lo más fácil: bajá `lemeit-commander-0.4.1-windows.exe` de
+Lo más fácil: bajá `lemeit-commander-0.4.2-windows.exe` de
 [Releases](https://github.com/lemeit/lemeit-commander/releases) y ejecutalo con doble clic.
 Si Windows avisa que protegió tu PC, tocá **Más información** y **Ejecutar de todas formas**.
 
@@ -88,7 +87,7 @@ La eleccion queda guardada (`~/.config/lemeit/idioma` en Debian,
 
 - Debian: el programa se cierra y se vuelve a abrir solo en las mismas carpetas.
   Para el español hace falta un locale es_* (`sudo dpkg-reconfigure locales`).
-- Windows: despues de elegir, sali con F10 y se vuelve a abrir solo.
+- Windows: también se cierra y se vuelve a abrir solo (desde 0.4.2).
 
 ## Licencia
 

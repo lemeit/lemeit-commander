@@ -11,6 +11,7 @@ set "LEMEIT_IDIOMA_SH=%~dp0idioma.sh"
 set "LEMEIT_IDIOMA_SH=%LEMEIT_IDIOMA_SH:\=/%"
 set "LEMEIT_TEMA_SH=%~dp0tema.sh"
 set "LEMEIT_TEMA_SH=%LEMEIT_TEMA_SH:\=/%"
+set "PATH=%~dp0;%PATH%"
 set ARGS=%*
 
 :inicio

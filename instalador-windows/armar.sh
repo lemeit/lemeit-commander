@@ -1,12 +1,13 @@
 #!/bin/sh
 # Arma los instaladores .exe de Windows en dist/.
-# Necesita: makensis (apt install nsis), curl, unzip, sha256sum.
+# Necesita: makensis (apt install nsis), curl, unzip, sha256sum, rsvg-convert y
+# python3 con LIEF (pip install lief) para el ícono de Double Commander.
 # Los programas base (mcwin32 y Double Commander) y la fuente JetBrains Mono se
 # bajan acá, se verifica su SHA-256 y quedan DENTRO del instalador: el .exe no
 # descarga nada ni ejecuta PowerShell, así el antivirus no lo confunde.
 set -e
-VERSION_TEXTO=0.4.1
-VERSION_GRAFICO=0.2.1
+VERSION_TEXTO=0.4.2
+VERSION_GRAFICO=0.2.2
 cd "$(dirname "$0")"
 AQUI="$(pwd)"
 RAIZ="$(cd .. && pwd)"
@@ -41,13 +42,17 @@ done
 set --
 cp "$RAIZ/texto/comun/idioma.sh" "$RAIZ/texto/comun/tema.sh" "$T/app/"
 sed 's/$/\r/' "$RAIZ/texto/windows/lmc.cmd" > "$T/app/lmc.cmd"
+# Cambio de tema e idioma desde F2: scripts de cmd (no dependen de busybox ni de rutas con acentos).
+for c in lemeit-tema lemeit-idioma; do
+  tr -d '\r' < "$RAIZ/texto/windows/$c.cmd" | sed 's/$/\r/' > "$T/app/$c.cmd"
+done
 cp "$AQUI/FUENTES.txt" "$T/app/"
 # menú de usuario (F2): inicial = bloque de idioma + menú de MC; agregado = salto + bloque
 { grep '^shell_patterns=' "$T/app/etc/mc.menu" | tr -d '\r'
-  cat "$RAIZ/texto/comun/menu-tema.txt" "$RAIZ/texto/comun/menu-idioma.txt"
+  cat "$RAIZ/texto/windows/menu-tema.txt" "$RAIZ/texto/windows/menu-idioma.txt"
   grep -v '^shell_patterns=' "$T/app/etc/mc.menu"; } > "$T/extra/menu-inicial"
 for b in tema idioma; do
-  { printf '\n'; cat "$RAIZ/texto/comun/menu-$b.txt"; } > "$T/extra/menu-agregado-$b"
+  { printf '\n'; cat "$RAIZ/texto/windows/menu-$b.txt"; } > "$T/extra/menu-agregado-$b"
 done
 printf '[Layout]\nxterm_title=false\n' > "$T/extra/ini"
 # lmc en una carpeta que ya está en el PATH del usuario
@@ -58,6 +63,14 @@ python3 -I "$AQUI/fragmento-terminal.py" > "$T/extra/lemeit.json"
 G="$B/grafico"; mkdir -p "$G"
 unzip -q "$B/descargas/dc.zip" -d "$G"          # deja $G/doublecmd
 cp "$AQUI/FUENTES.txt" "$G/doublecmd/"
+# Logo lemeit en la ventana y la barra de tareas: se cambian solo los recursos de ícono
+# de doublecmd.exe (el programa no se recompila ni se modifica en nada más).
+python3 -I "$AQUI/cambiar-icono.py" "$G/doublecmd/doublecmd.exe" "$G/doublecmd.exe" "$RAIZ/logo/lemeit-commander.ico"
+mv "$G/doublecmd.exe" "$G/doublecmd/doublecmd.exe"
+VE="$G/doublecmd/pixmaps/mainicon/visualelements"
+rsvg-convert -w 150 -h 150 "$RAIZ/logo/lemeit-commander.svg" -o "$VE/doublecmd-150x150.png"
+rsvg-convert -w 70 -h 70 "$RAIZ/logo/lemeit-commander.svg" -o "$VE/doublecmd-70x70.png"
+sed -i "s/ForegroundText='light'/ForegroundText='dark'/; s/#3A75C4/#FAF7F2/" "$G/doublecmd/doublecmd.visualelementsmanifest.xml"
 cp "$RAIZ"/grafico/config/windows/doublecmd.xml "$RAIZ"/grafico/config/windows/colors.json "$G/"
 cp "$RAIZ/grafico/windows/cambiar-tema.cmd" "$G/doublecmd/"
 cp "$RAIZ"/grafico/iconos/tema-luna.png "$RAIZ"/grafico/iconos/tema-sol.png "$G/"

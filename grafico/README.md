@@ -1,6 +1,6 @@
 # lemeit commander gráfico
 
-[![versión: 0.2.1](https://img.shields.io/badge/versi%C3%B3n-0.2.1-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.2.1)
+[![versión: 0.2.2](https://img.shields.io/badge/versi%C3%B3n-0.2.2-FF5722?style=flat-square&labelColor=555555)](https://github.com/lemeit/lemeit-commander/releases/tag/grafico-v0.2.2)
 [![motor: Double Commander](https://img.shields.io/badge/motor-Double%20Commander-009688?style=flat-square&labelColor=555555)](https://doublecmd.sourceforge.io/)
 [![licencia: GPL-2.0-or-later](https://img.shields.io/badge/licencia-GPL--2.0--or--later-009688?style=flat-square&labelColor=555555)](LICENSE)
 
@@ -40,7 +40,7 @@ el programa: le pone la configuración, los colores y el tema lemeit.
 
 ```sh
 # bajá el .deb de https://github.com/lemeit/lemeit-commander/releases
-sudo apt install ./lemeit-commander-grafico_0.2.1_all.deb
+sudo apt install ./lemeit-commander-grafico_0.2.2_all.deb
 lemeit-dc                    # o "lemeit commander gráfico" en el menú
 lemeit-dc --tema claro       # cambia de tema y lo recuerda
 lemeit-dc --reinstalar       # vuelve a la configuración lemeit original
@@ -55,7 +55,7 @@ Double Commander que ya tengas.
 
 ## Windows 10/11 (64 bits)
 
-Lo más fácil: bajá `lemeit-commander-grafico-0.2.1-windows.exe` de
+Lo más fácil: bajá `lemeit-commander-grafico-0.2.2-windows.exe` de
 [Releases](https://github.com/lemeit/lemeit-commander/releases) y ejecutalo con doble clic.
 Si Windows avisa que protegió tu PC, tocá **Más información** y **Ejecutar de todas formas**.
 

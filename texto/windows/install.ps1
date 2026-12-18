@@ -50,6 +50,8 @@ Copy-Item (Join-Path $PSScriptRoot 'ayuda\mc.hlp*') (Join-Path $Destino 'share\h
 Copy-Item (Join-Path $PSScriptRoot 'lmc.cmd') $Destino -Force
 Copy-Item (Join-Path $Raiz 'comun\idioma.sh') $Destino -Force
 Copy-Item (Join-Path $Raiz 'comun\tema.sh') $Destino -Force
+Copy-Item (Join-Path $PSScriptRoot 'lemeit-tema.cmd') $Destino -Force
+Copy-Item (Join-Path $PSScriptRoot 'lemeit-idioma.cmd') $Destino -Force
 
 # Opciones de tema e idioma en el menu de usuario (F2), sin pisar lo que ya tenga.
 # Se escribe en UTF-8 sin BOM y con shell_patterns en la primera linea, como pide MC.
@@ -58,18 +60,22 @@ $dirMc = Join-Path $env:APPDATA 'Midnight Commander'
 $menuUsuario = Join-Path $dirMc 'menu'
 New-Item -ItemType Directory -Force -Path $dirMc | Out-Null
 $bloques = @('tema', 'idioma')
+# Hasta 0.4.1 el menu usaba busybox (no andaba en Windows): se guarda como menu.bak.
+if ((Test-Path $menuUsuario) -and (Select-String -Path $menuUsuario -Pattern 'LEMEIT_(TEMA|IDIOMA)_SH' -Quiet)) {
+    Move-Item -Force $menuUsuario (Join-Path $dirMc 'menu.bak')
+}
 if (-not (Test-Path $menuUsuario)) {
     $base = [IO.File]::ReadAllText((Join-Path $Destino 'etc\mc.menu'), $utf8)
     $patron = ($base -split "`n" | Where-Object { $_ -match '^shell_patterns=' } | Select-Object -First 1)
     $resto = ($base -split "`n" | Where-Object { $_ -notmatch '^shell_patterns=' }) -join "`n"
     $texto = ''
     if ($patron) { $texto = $patron.TrimEnd("`r") + "`n" }
-    foreach ($b in $bloques) { $texto += [IO.File]::ReadAllText((Join-Path $Raiz "comun\menu-$b.txt"), $utf8) }
+    foreach ($b in $bloques) { $texto += [IO.File]::ReadAllText((Join-Path $PSScriptRoot "menu-$b.txt"), $utf8) }
     [IO.File]::WriteAllText($menuUsuario, $texto + $resto, $utf8)
 } else {
     foreach ($b in $bloques) {
         if (-not (Select-String -Path $menuUsuario -Pattern ">>> lemeit-commander: $b" -SimpleMatch -Quiet)) {
-            $bloque = [IO.File]::ReadAllText((Join-Path $Raiz "comun\menu-$b.txt"), $utf8)
+            $bloque = [IO.File]::ReadAllText((Join-Path $PSScriptRoot "menu-$b.txt"), $utf8)
             [IO.File]::AppendAllText($menuUsuario, "`n" + $bloque, $utf8)
         }
     }

@@ -203,8 +203,8 @@ def generar_xml(plataforma):
     r.find("Layout/ButtonBar").set("Enabled", "False")
     r.find("Layout/MiddleBar").set("Enabled", "True")
     poner(r, "Layout/MiddleBar/FlatIcons", "True")
-    poner(r, "Layout/MiddleBar/ButtonHeight", 26)
-    poner(r, "Layout/MiddleBar/IconSize", 16)
+    poner(r, "Layout/MiddleBar/ButtonHeight", 16)
+    poner(r, "Layout/MiddleBar/IconSize", 12)
     barra = r.find("Toolbars/MiddleToolbar")
     for hijo in list(barra):
         barra.remove(hijo)

@@ -319,8 +319,8 @@
     </ButtonBar>
     <MiddleBar Enabled="True">
       <FlatIcons>True</FlatIcons>
-      <ButtonHeight>26</ButtonHeight>
-      <IconSize>16</IconSize>
+      <ButtonHeight>16</ButtonHeight>
+      <IconSize>12</IconSize>
       <ShowCaptions>False</ShowCaptions>
       <ReportErrorWithCommands>False</ReportErrorWithCommands>
     </MiddleBar>

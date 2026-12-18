@@ -11,8 +11,8 @@ Name "${NOMBRE} ${VERSION}"
 OutFile "${SALIDA}"
 InstallDir "$LOCALAPPDATA\Programs\lemeit-commander"
 
-; Agrega un bloque del menú F2 si el menú del usuario todavía no lo tiene.
-!macro AgregarBloque NOMBRE
+; Busca TEXTO en el menú del usuario ($2\menu); deja "si" o "no" en $4.
+!macro BuscarEnMenu TEXTO
   StrCpy $4 "no"
   ClearErrors
   FileOpen $3 "$2\menu" r
@@ -21,13 +21,18 @@ InstallDir "$LOCALAPPDATA\Programs\lemeit-commander"
     ${If} ${Errors}
       ${Break}
     ${EndIf}
-    ${StrStr} $6 $5 ">>> lemeit-commander: ${NOMBRE}"
+    ${StrStr} $6 $5 "${TEXTO}"
     ${If} $6 != ""
       StrCpy $4 "si"
       ${Break}
     ${EndIf}
   ${Loop}
   FileClose $3
+!macroend
+
+; Agrega un bloque del menú F2 si el menú del usuario todavía no lo tiene.
+!macro AgregarBloque NOMBRE
+  !insertmacro BuscarEnMenu ">>> lemeit-commander: ${NOMBRE}"
   ${If} $4 == "no"
     ${FileJoin} "$2\menu" "$PLUGINSDIR\menu-agregado-${NOMBRE}" "$2\menu"
   ${EndIf}
@@ -50,6 +55,18 @@ Section "Instalar"
   ; Menú de usuario (F2) con el cambio de tema e idioma, sin pisar lo que ya tenga.
   StrCpy $2 "$APPDATA\Midnight Commander"
   CreateDirectory "$2"
+  ; Versiones anteriores (hasta 0.4.1) usaban busybox para cambiar tema e idioma y en
+  ; Windows no funcionaba: ese menú se guarda como menu.bak y se pone el nuevo.
+  ${If} ${FileExists} "$2\menu"
+    !insertmacro BuscarEnMenu "LEMEIT_TEMA_SH"
+    StrCpy $7 $4
+    !insertmacro BuscarEnMenu "LEMEIT_IDIOMA_SH"
+    ${If} $4 == "si"
+    ${OrIf} $7 == "si"
+      Delete "$2\menu.bak"
+      Rename "$2\menu" "$2\menu.bak"
+    ${EndIf}
+  ${EndIf}
   ${If} ${FileExists} "$2\menu"
     !insertmacro AgregarBloque "tema"
     !insertmacro AgregarBloque "idioma"
